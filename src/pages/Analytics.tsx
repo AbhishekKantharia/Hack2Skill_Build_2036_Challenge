@@ -202,7 +202,7 @@ export function AnalyticsPage() {
       </section>
 
       <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <Card className="overflow-hidden">
             <PanelHeader
               eyebrow="Volume"
@@ -346,7 +346,7 @@ export function AnalyticsPage() {
           </Card>
         </div>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <Card className="overflow-hidden">
             <PanelHeader title="Decision mix" subtitle="What the engine recommends" icon={TrendingUp} action={<Badge tone="violet">measured</Badge>} />
             <div className="space-y-2.5 p-4">

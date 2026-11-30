@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -26,7 +27,7 @@ import {
   Select,
   Textarea,
 } from '@/components/ui/core';
-import { cn, formatDateTime } from '@/lib/utils';
+import { cn, formatDateTime, maskName } from '@/lib/utils';
 
 const DECISION_LABELS: Record<Decision, string> = {
   approve: 'Approve',
@@ -118,6 +119,22 @@ export function ApprovalForm({
   }, [action, caseRecord.ref, effectiveDecision, recommendation]);
 
   const openConfirm = () => {
+    if (action === 'edit') {
+      const normalizedConditions = conditionsText
+        .split('\n')
+        .map((x) => x.trim())
+        .filter(Boolean);
+      const originalConditions = recommendation.conditions.map((x) => x.trim()).filter(Boolean);
+      const decisionChanged = finalDecision !== recommendation.decision;
+      const summaryChanged = editedSummary.trim() !== recommendation.summary.trim();
+      const conditionsChanged =
+        normalizedConditions.length !== originalConditions.length ||
+        normalizedConditions.some((c, idx) => c !== originalConditions[idx]);
+      if (!decisionChanged && !summaryChanged && !conditionsChanged) {
+        setError('Modify the outcome, summary, or conditions before signing an edited decision, or choose Accept recommendation.');
+        return;
+      }
+    }
     if (reasoning.trim().length < 8) {
       setError('Record a short justification before signing the decision.');
       return;
@@ -369,7 +386,12 @@ export function ApprovalForm({
 
 export function DecisionRecord({ decision }: { decision: OfficerDecision }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-emerald-400/20 bg-emerald-500/[0.035]">
+    <motion.div
+      initial={{ opacity: 0, y: 8, scale: 0.99 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
+      className="overflow-hidden rounded-2xl border border-emerald-400/20 bg-emerald-500/[0.035] shadow-[0_0_40px_-18px_rgba(52,211,153,0.35)]"
+    >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-emerald-400/15 px-5 py-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -434,23 +456,26 @@ export function DecisionRecord({ decision }: { decision: OfficerDecision }) {
           <p className="text-[9px] leading-relaxed text-slate-500">{decision.attribution}</p>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 export function ApprovalQueueCard({
   caseRecord,
   selected,
+  privacyMode,
   onSelect,
 }: {
   caseRecord: CaseRecord;
   selected?: boolean;
+  privacyMode?: boolean;
   onSelect: () => void;
 }) {
   const rec = caseRecord.recommendation;
   if (!rec) return null;
   const tone =
     rec.riskLevel === 'critical' ? 'rose' : rec.riskLevel === 'high' ? 'amber' : rec.riskLevel === 'medium' ? 'blue' : 'emerald';
+  const applicant = privacyMode ? maskName(caseRecord.applicant.name) : caseRecord.applicant.name;
   return (
     <button
       onClick={onSelect}
@@ -473,7 +498,7 @@ export function ApprovalQueueCard({
         <span className="text-[9px] text-slate-500">{Math.round(rec.confidence * 100)}% confidence</span>
       </div>
       <div className="mt-2 flex items-center justify-between text-[9px] text-slate-600">
-        <span className="truncate">{caseRecord.applicant.name}</span>
+        <span className="truncate">{applicant}</span>
         <span className="flex shrink-0 items-center gap-0.5">
           Review <ChevronRight size={10} />
         </span>

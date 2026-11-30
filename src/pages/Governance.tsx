@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   CircleSlash,
   Database,
   Download,
@@ -92,6 +93,7 @@ const SAMPLE_PII =
 
 export function GovernancePage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const settings = useAppStore((s) => s.settings);
   const audit = useAppStore((s) => s.audit);
   const cases = useAppStore((s) => s.cases);
@@ -101,6 +103,17 @@ export function GovernancePage() {
   const addToast = useAppStore((s) => s.addToast);
   const [resetOpen, setResetOpen] = useState(false);
   const [showRedaction, setShowRedaction] = useState(true);
+  const [expandedPolicy, setExpandedPolicy] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!location.hash.startsWith('#policy-')) return;
+    const code = location.hash.slice('#policy-'.length);
+    setExpandedPolicy(code);
+    const timer = window.setTimeout(() => {
+      document.getElementById(`policy-${code}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [location.hash]);
 
   const officer = settings.officer;
   const chain = useMemo(() => verifyAuditChain(audit), [audit]);
@@ -158,7 +171,7 @@ export function GovernancePage() {
       />
 
       <div className="grid gap-4 xl:grid-cols-[1.45fr_1fr]">
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           {/* Active identity */}
           <Card className="overflow-hidden">
             <div className="flex flex-col gap-4 border-b border-white/[0.06] p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -403,28 +416,64 @@ export function GovernancePage() {
               action={<Badge tone="violet">{POLICIES.length} instruments</Badge>}
             />
             <div className="divide-y divide-white/[0.05]">
-              {POLICIES.map((policy) => (
-                <div key={policy.code} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[10px] text-blue-300">{policy.code}</span>
-                      <span className="rounded border border-white/[0.07] bg-white/[0.025] px-1 py-0.5 font-mono text-[8px] text-slate-500">
-                        {policy.version}
-                      </span>
-                      <Badge tone="slate">{policy.caseTypes.join(', ')}</Badge>
+              {POLICIES.map((policy) => {
+                const isOpen = expandedPolicy === policy.code;
+                const isHighlighted = location.hash === `#policy-${policy.code}`;
+                return (
+                  <div
+                    key={policy.code}
+                    id={`policy-${policy.code}`}
+                    className={cn('px-4 py-3 transition-colors', isHighlighted && 'bg-blue-500/[0.04]')}
+                  >
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <button
+                        onClick={() => setExpandedPolicy(isOpen ? null : policy.code)}
+                        className="min-w-0 flex-1 text-left"
+                      >
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-[10px] text-blue-300">{policy.code}</span>
+                          <span className="rounded border border-white/[0.07] bg-white/[0.025] px-1 py-0.5 font-mono text-[8px] text-slate-500">
+                            {policy.version}
+                          </span>
+                          <Badge tone="slate">{policy.caseTypes.join(', ')}</Badge>
+                        </div>
+                        <div className="mt-0.5 truncate text-[11px] font-medium text-slate-200">{policy.title}</div>
+                        <div className="truncate text-[9px] text-slate-600">{policy.authority}</div>
+                      </button>
+                      <div className="flex shrink-0 items-center gap-3">
+                        <div className="text-right">
+                          <div className="font-mono text-[10px] text-slate-300">{policy.sections.length} sections</div>
+                          <div className="text-[8px] text-slate-600">{policy.rules.length} rules · effective {formatDate(policy.effectiveFrom)}</div>
+                        </div>
+                        <CopyButton value={policy.code} label={`${policy.code} code`} />
+                        <button
+                          onClick={() => setExpandedPolicy(isOpen ? null : policy.code)}
+                          className="grid h-7 w-7 place-items-center rounded-lg text-slate-500 hover:bg-white/[0.05] hover:text-slate-300"
+                          aria-label={`Toggle ${policy.code} sections`}
+                        >
+                          <ChevronDown size={13} className={cn('transition-transform', isOpen && 'rotate-180')} />
+                        </button>
+                      </div>
                     </div>
-                    <div className="mt-0.5 truncate text-[11px] font-medium text-slate-200">{policy.title}</div>
-                    <div className="truncate text-[9px] text-slate-600">{policy.authority}</div>
+                    {isOpen && (
+                      <div className="mt-3 space-y-2 rounded-xl border border-white/[0.06] bg-[#070C1B]/65 p-3">
+                        <p className="text-[10px] leading-relaxed text-slate-400">{policy.summary}</p>
+                        <div className="space-y-1.5">
+                          {policy.sections.map((section) => (
+                            <div key={section.id} className="rounded-lg border border-white/[0.05] bg-white/[0.015] px-2.5 py-2">
+                              <div className="flex items-center gap-2">
+                                <span className="font-mono text-[9px] text-violet-300">§{section.id}</span>
+                                <span className="text-[10px] font-medium text-slate-200">{section.heading}</span>
+                              </div>
+                              <p className="mt-1 font-mono text-[9px] leading-relaxed text-slate-500">{section.text}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <div className="flex shrink-0 items-center gap-3">
-                    <div className="text-right">
-                      <div className="font-mono text-[10px] text-slate-300">{policy.sections.length} sections</div>
-                      <div className="text-[8px] text-slate-600">{policy.rules.length} rules · effective {formatDate(policy.effectiveFrom)}</div>
-                    </div>
-                    <CopyButton value={policy.code} label={`${policy.code} code`} />
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
             <div className="border-t border-white/[0.06] px-4 py-2.5">
               <TrustNote>
@@ -435,7 +484,7 @@ export function GovernancePage() {
           </Card>
         </div>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <Card className="overflow-hidden">
             <PanelHeader title="Simulation disclosure" subtitle="What is and is not real" icon={Sparkles} />
             <div className="space-y-2.5 p-4">

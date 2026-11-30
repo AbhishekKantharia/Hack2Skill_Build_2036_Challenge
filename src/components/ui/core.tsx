@@ -116,8 +116,8 @@ export function PanelHeader({
   className?: string;
 }) {
   return (
-    <div className={cn('flex items-start justify-between gap-3 px-5 pt-5', className)}>
-      <div className="min-w-0">
+    <div className={cn('flex flex-wrap items-start justify-between gap-3 px-5 pt-5', className)}>
+      <div className="min-w-0 flex-1">
         {eyebrow && (
           <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">{eyebrow}</p>
         )}

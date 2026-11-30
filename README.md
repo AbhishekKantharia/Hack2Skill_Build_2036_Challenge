@@ -56,7 +56,7 @@ Global affordances: `Ctrl/Cmd + K` command palette, role switching restricted by
 │        lib/retrieval.ts ──  TF-IDF policy retrieval over the bundled corpus     │
 │        lib/extraction.ts──  labelled-line fact extraction + contradictions      │
 │        lib/audit.ts     ──  SHA-256 hash-chained audit log                      │
-│        lib/parsers.ts   ──  pdfjs-dist / mammoth parsing (no OCR)               │
+│        lib/documents.ts ──  pdfjs-dist / mammoth parsing (no OCR)               │
 └────────────────────────────────────┬───────────────────────────────────────────┘
                                      │  same corpus, same rules, same numbers
                                      ▼
@@ -141,7 +141,7 @@ The rationale text names the coverage, document quotation count, policy section 
 
 ## Tech stack
 
-**Frontend:** React 18, TypeScript 5.6, Vite 5, Tailwind CSS 3, Zustand, Recharts 2.13.3, Framer Motion 11, lucide-react, `pdfjs-dist`, `mammoth`, self-hosted Inter / Space Grotesk / JetBrains Mono via `@fontsource-variable`.
+**Frontend:** React 18, TypeScript 5.6, Vite 5, Tailwind CSS 3, Zustand, Recharts 3, Framer Motion 11, lucide-react, `pdfjs-dist`, `mammoth`, self-hosted Inter / Space Grotesk / JetBrains Mono via `@fontsource-variable`.
 
 **Backend (reference):** Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2, PyJWT, Uvicorn. SQLite by default; PostgreSQL 16 + pgvector and Redis 7 under Docker Compose. Optional OpenTelemetry instrumentation.
 

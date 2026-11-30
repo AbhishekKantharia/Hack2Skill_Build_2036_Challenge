@@ -40,7 +40,7 @@ import { PageHeader, SimulationCallout } from '@/components/common/PageHeader';
 import { ApprovalForm, ApprovalQueueCard, DecisionRecord, NoApprovalSelection } from '@/components/recommendation/ApprovalForm';
 import { RecommendationSummary } from '@/components/recommendation/RecommendationSummary';
 import { computeMetrics, slaStatus } from '@/lib/metrics';
-import { cn, formatDate, formatDateTime, pct, relativeTime } from '@/lib/utils';
+import { cn, formatDate, formatDateTime, maskName, pct, redactPII, relativeTime } from '@/lib/utils';
 
 type Mode = 'pending' | 'completed';
 type RiskFilter = 'all' | 'high' | 'conditional' | 'escalate';
@@ -194,7 +194,13 @@ export function ApprovalsPage() {
             </div>
             <div className="scrollbar-thin max-h-[620px] space-y-1.5 overflow-y-auto p-2">
               {queue.map((c) => (
-                <ApprovalQueueCard key={c.id} caseRecord={c} selected={selected?.id === c.id} onSelect={() => select(c)} />
+                <ApprovalQueueCard
+                  key={c.id}
+                  caseRecord={c}
+                  selected={selected?.id === c.id}
+                  privacyMode={privacyMode}
+                  onSelect={() => select(c)}
+                />
               ))}
               {queue.length === 0 && (
                 <div className="px-3 py-10 text-center">
@@ -248,7 +254,7 @@ export function ApprovalsPage() {
                     <h2 className="mt-1.5 font-display text-[17px] font-semibold leading-snug text-slate-100">{selected.title}</h2>
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-500">
                       <span className="inline-flex items-center gap-1">
-                        <Users size={11} /> {privacyMode ? '••••••••' : selected.applicant.name}
+                        <Users size={11} /> {privacyMode ? maskName(selected.applicant.name) : selected.applicant.name}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <FileText size={11} /> {selected.documents.length} documents
@@ -326,7 +332,7 @@ export function ApprovalsPage() {
                             </div>
                             {item.quote && (
                               <p className="mt-1.5 line-clamp-3 border-l border-white/[0.08] pl-2 font-mono text-[9px] leading-relaxed text-slate-500">
-                                “{item.quote}”
+                                “{privacyMode ? redactPII(item.quote) : item.quote}”
                               </p>
                             )}
                             <div className="mt-1.5 flex items-center gap-1.5 text-[8px] text-slate-600">

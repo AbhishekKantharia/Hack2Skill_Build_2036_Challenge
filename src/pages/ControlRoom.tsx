@@ -74,6 +74,8 @@ export function ControlRoom() {
   const accelerateInvestigation = useAppStore((s) => s.accelerateInvestigation);
   const addToast = useAppStore((s) => s.addToast);
   const privacyMode = useAppStore((s) => s.settings.privacyMode);
+  const role = useAppStore((s) => s.settings.officer.role);
+  const canOperate = role !== 'auditor';
 
   const actionable = useMemo(
     () =>
@@ -110,7 +112,7 @@ export function ControlRoom() {
     ? runs.find((r) => r.id === (activeRun?.caseId === selected.id ? activeRun?.id : selected.runId)) ?? null
     : null;
   const isRunning = Boolean(run && run.status === 'running');
-  const canStart = selected && (selected.status === 'queued' || selected.status === 'intake') && !activeRun;
+  const canStart = selected && (selected.status === 'queued' || selected.status === 'intake') && !activeRun && canOperate;
   const trace = run?.trace ?? [];
   const traceEndRef = useRef<HTMLDivElement>(null);
 
@@ -172,7 +174,7 @@ export function ControlRoom() {
       />
 
       <div className="grid gap-5 xl:grid-cols-[1.7fr_1fr]">
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           {/* Case selector bar */}
           <Card className="overflow-hidden">
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
@@ -379,7 +381,7 @@ export function ControlRoom() {
         </div>
 
         {/* Right rail */}
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           {selected?.recommendation && !isRunning && (
             <Card className="overflow-hidden border-emerald-400/15">
               <div className="border-b border-emerald-400/10 bg-emerald-500/[0.04] px-4 py-3">

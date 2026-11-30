@@ -96,7 +96,7 @@ function EvidenceCard({ item, privacyMode }: { item: EvidenceItem; privacyMode?:
   const kind = KIND_META[item.kind];
   const supports = SUPPORTS_META[item.supports];
   const Icon = kind.icon;
-  const quote = item.quote ? redactPII(item.quote) : null;
+  const quote = item.quote ?? null;
   const source = privacyMode ? redactPII(item.sourceName) : item.sourceName;
 
   return (

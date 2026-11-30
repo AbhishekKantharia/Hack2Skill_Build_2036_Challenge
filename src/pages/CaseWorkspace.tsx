@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   Activity,
@@ -25,6 +25,7 @@ import {
   Gavel,
   Layers,
   ListChecks,
+  Loader2,
   Lock,
   Network,
   Play,
@@ -32,6 +33,7 @@ import {
   Scale,
   ShieldCheck,
   Sparkles,
+  Upload,
   UserRound,
   Users,
 } from 'lucide-react';
@@ -40,6 +42,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { CASE_TYPE_META } from '@/data/policies';
 import { AGENTS } from '@/data/agents';
 import { analyzeCase } from '@/lib/analysis';
+import { parseFile } from '@/lib/documents';
 import { KEY_LABEL } from '@/lib/extraction';
 import { slaStatus } from '@/lib/metrics';
 import {
@@ -68,6 +71,7 @@ import {
   formatDate,
   formatDateTime,
   formatMs,
+  maskName,
   pct,
   redactPII,
   relativeTime,
@@ -82,9 +86,13 @@ export function CaseWorkspace() {
   const runs = useAppStore((s) => s.runs);
   const audit = useAppStore((s) => s.audit);
   const privacyMode = useAppStore((s) => s.settings.privacyMode);
+  const role = useAppStore((s) => s.settings.officer.role);
   const startInvestigation = useAppStore((s) => s.startInvestigation);
+  const attachDocuments = useAppStore((s) => s.attachDocuments);
   const activeRunId = useAppStore((s) => s.activeRunId);
   const [tab, setTab] = useState<Tab>('overview');
+  const [uploading, setUploading] = useState(false);
+  const uploadInputRef = useRef<HTMLInputElement>(null);
 
   const caseRecord = cases.find((c) => c.id === caseId) ?? null;
   const analysis = useMemo(() => (caseRecord ? analyzeCase(caseRecord) : null), [caseRecord]);
@@ -113,8 +121,21 @@ export function CaseWorkspace() {
   const run = runs.find((r) => r.id === caseRecord.runId) ?? null;
   const caseAudit = audit.filter((a) => a.caseId === caseRecord.id).sort((a, b) => a.seq - b.seq);
   const sla = slaStatus(caseRecord);
-  const canRun = (caseRecord.status === 'queued' || caseRecord.status === 'intake') && !activeRunId;
+  const canMutate = role !== 'auditor';
+  const canRun = (caseRecord.status === 'queued' || caseRecord.status === 'intake') && !activeRunId && canMutate;
+  const canUploadDocs = !caseRecord.decision && caseRecord.status !== 'investigating' && canMutate;
   const isLive = caseRecord.status === 'investigating';
+
+  const handleUploadFiles = async (files: File[]) => {
+    if (!files.length || !canUploadDocs) return;
+    setUploading(true);
+    try {
+      const parsed = await Promise.all(files.map((file) => parseFile(file)));
+      attachDocuments(caseRecord.id, parsed);
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const primaryAction = () => {
     if (canRun) {
@@ -263,7 +284,7 @@ export function CaseWorkspace() {
 
       {tab === 'overview' && (
         <div className="grid gap-4 xl:grid-cols-[1.55fr_1fr]">
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {rec ? (
               <RecommendationSummary rec={rec} caseRecord={caseRecord} privacyMode={privacyMode} />
             ) : (
@@ -342,7 +363,35 @@ export function CaseWorkspace() {
                 title="Documents & extraction"
                 subtitle="Files parsed locally. Quotes are taken from exact labelled lines."
                 icon={FileText}
-                action={<Badge tone="slate">{caseRecord.documents.length} attached</Badge>}
+                action={
+                  <div className="flex items-center gap-2">
+                    <Badge tone="slate">{caseRecord.documents.length} attached</Badge>
+                    {canUploadDocs && (
+                      <>
+                        <Button
+                          variant="subtle"
+                          size="xs"
+                          icon={uploading ? Loader2 : Upload}
+                          loading={uploading}
+                          onClick={() => uploadInputRef.current?.click()}
+                        >
+                          Upload document
+                        </Button>
+                        <input
+                          ref={uploadInputRef}
+                          type="file"
+                          multiple
+                          accept=".pdf,.docx,.doc,.txt,.md,.csv,.json,.png,.jpg,.jpeg,.webp"
+                          className="hidden"
+                          onChange={(e) => {
+                            void handleUploadFiles(Array.from(e.target.files ?? []));
+                            e.target.value = '';
+                          }}
+                        />
+                      </>
+                    )}
+                  </div>
+                }
               />
               <div className="space-y-2 p-4">
                 {caseRecord.documents.map((doc) => (
@@ -357,7 +406,7 @@ export function CaseWorkspace() {
             </Card>
           </div>
 
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             <Card className="overflow-hidden">
               <PanelHeader title="Extracted facts" subtitle="Provenance carried per field" icon={Database} />
               <div className="max-h-[360px] space-y-1 overflow-y-auto p-3">
@@ -367,12 +416,13 @@ export function CaseWorkspace() {
                     .slice(0, 30)
                     .map(([key, value]) => {
                       const prov = analysis.provenance[key];
+                      const renderedFact = formatFactDisplay(key, value, privacyMode);
                       return (
                         <div key={key} className="flex items-start gap-2 rounded-lg px-2 py-1.5 hover:bg-white/[0.025]">
                           <div className="min-w-0 flex-1">
                             <div className="truncate text-[10px] text-slate-400">{KEY_LABEL(key)}</div>
                             <div className="truncate font-mono text-[9px] text-slate-600">
-                              {formatFact(value)}
+                              {renderedFact}
                               {prov?.source && (
                                 <span className="ml-1.5 text-slate-700">· {prov.source === 'document' ? prov.documentName : prov.source}</span>
                               )}
@@ -439,7 +489,7 @@ export function CaseWorkspace() {
 
       {tab === 'evidence' && (
         <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
-          <Card className="p-4">
+          <Card className="min-w-0 p-4">
             <div className="mb-3 flex items-center justify-between">
               <div>
                 <h2 className="flex items-center gap-2 font-display text-[15px] font-semibold text-slate-100">
@@ -457,7 +507,7 @@ export function CaseWorkspace() {
               <EmptyState icon={FileWarning} title="No evidence bundle yet" description="Run the investigation to extract and verify evidence." />
             )}
           </Card>
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             <Card className="p-4">
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="flex items-center gap-2 font-display text-[15px] font-semibold text-slate-100">
@@ -490,7 +540,7 @@ export function CaseWorkspace() {
 
       {tab === 'policy' && (
         <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
-          <Card className="p-4">
+          <Card className="min-w-0 p-4">
             <div className="mb-3">
               <h2 className="flex items-center gap-2 font-display text-[15px] font-semibold text-slate-100">
                 <ListChecks size={14} className="text-cyan-300" /> Rule evaluation
@@ -501,7 +551,7 @@ export function CaseWorkspace() {
             </div>
             {rec ? <RuleChecks rec={rec} /> : <EmptyState icon={ListChecks} title="No rule results yet" description="Run the investigation to evaluate policy checks." />}
           </Card>
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {rec ? (
               <Card className="p-4">
                 <ContradictionsPanel rec={rec} />
@@ -586,7 +636,7 @@ export function CaseWorkspace() {
           </Card>
 
           <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-            <Card className="overflow-hidden">
+            <Card className="min-w-0 overflow-hidden">
               <PanelHeader title="Run trace" subtitle="Most recent execution for this case" icon={Activity} />
               <div className="max-h-[380px] space-y-1.5 overflow-y-auto p-4">
                 {run ? (
@@ -614,7 +664,7 @@ export function CaseWorkspace() {
               </div>
             </Card>
 
-            <Card className="p-4">
+            <Card className="min-w-0 p-4">
               <h3 className="flex items-center gap-2 font-display text-[14px] font-semibold text-slate-100">
                 <Network size={14} className="text-blue-300" /> How the agents collaborate
               </h3>
@@ -650,7 +700,7 @@ export function CaseWorkspace() {
 
       {tab === 'decision' && (
         <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {caseRecord.decision ? (
               <DecisionRecord decision={caseRecord.decision} />
             ) : rec ? (
@@ -684,7 +734,7 @@ export function CaseWorkspace() {
               </Card>
             )}
           </div>
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {rec && (
               <Card className="overflow-hidden">
                 <PanelHeader title="Decision readiness" subtitle="What an accountable signer sees" icon={ShieldCheck} />
@@ -828,4 +878,12 @@ function formatFact(value: FactValue): string {
   if (typeof value === 'number') return new Intl.NumberFormat('en-IN').format(value);
   if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return formatDate(value);
   return String(value);
+}
+
+function formatFactDisplay(key: string, value: FactValue, privacyMode?: boolean): string {
+  const base = formatFact(value);
+  if (!privacyMode || base === '—') return base;
+  if (key === 'applicant_name') return maskName(base);
+  if (key.includes('address')) return '••••• [address redacted]';
+  return redactPII(base);
 }

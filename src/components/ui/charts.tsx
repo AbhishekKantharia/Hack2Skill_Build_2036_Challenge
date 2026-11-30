@@ -227,7 +227,7 @@ export function CoverageChart({
   data,
   height = 244,
 }: {
-  data: Array<{ ref: string; coverage: number; confidence: number; contradictions: number; type: string }>;
+  data: Array<{ label: string; refFull?: string; coverage: number; confidence: number; contradictions: number; type: string }>;
   height?: number;
 }) {
   return (
@@ -241,7 +241,7 @@ export function CoverageChart({
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 5" vertical={false} />
-          <XAxis dataKey="ref" axisLine={false} tickLine={false} dy={6} tick={{ fontSize: 9 }} />
+          <XAxis dataKey="label" axisLine={false} tickLine={false} dy={6} tick={{ fontSize: 9 }} />
           <YAxis domain={[0, 100]} axisLine={false} tickLine={false} width={38} tickFormatter={(v) => `${v}%`} />
           <Tooltip content={<ChartTooltip suffix="%" />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
           <Bar dataKey="coverage" name="Evidence coverage" fill="url(#grad-coverage)" radius={[4, 4, 0, 0]} barSize={20} isAnimationActive={false} />

@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import type {
   AgentId,
   AuditEntry,
+  CaseDocument,
   CaseDraft,
   CaseRecord,
   Decision,
@@ -48,6 +49,7 @@ interface AppState {
   toasts: ToastMessage[];
   activeRunId: string | null;
   createCase: (draft: CaseDraft) => string;
+  attachDocuments: (caseId: string, docs: CaseDocument[]) => void;
   startInvestigation: (caseId: string) => void;
   cancelInvestigation: (caseId: string) => void;
   accelerateInvestigation: (caseId: string) => void;
@@ -123,6 +125,14 @@ export const useAppStore = create<AppState>()(
 
       createCase: (draft) => {
         const state = get();
+        if (state.settings.officer.role === 'auditor') {
+          state.addToast({
+            tone: 'error',
+            title: 'Read-only role',
+            description: 'Auditors cannot register new cases. Switch to Intake, Reviewing Officer, or Supervisor in Governance.',
+          });
+          return '';
+        }
         const existingNumbers = state.cases
           .map((c) => Number(c.ref.split('-')[2]))
           .filter((n) => !Number.isNaN(n));
@@ -195,8 +205,98 @@ export const useAppStore = create<AppState>()(
         return id;
       },
 
+      attachDocuments: (caseId, docs) => {
+        const state = get();
+        if (!docs.length) return;
+        if (state.settings.officer.role === 'auditor') {
+          state.addToast({
+            tone: 'error',
+            title: 'Read-only role',
+            description: 'Auditors cannot upload documents to cases. Switch role in Governance.',
+          });
+          return;
+        }
+        const c = state.cases.find((x) => x.id === caseId);
+        if (!c) return;
+        if (c.status === 'investigating') {
+          state.addToast({
+            tone: 'warning',
+            title: 'Investigation in progress',
+            description: 'Wait for or cancel the active run before modifying attached documents.',
+          });
+          return;
+        }
+        if (c.decision || ['approved', 'rejected', 'escalated', 'returned'].includes(c.status)) {
+          state.addToast({
+            tone: 'warning',
+            title: 'Case record locked',
+            description: 'Documents cannot be added after a human decision has been signed on this record.',
+          });
+          return;
+        }
+        const now = isoNow();
+        const hadUnsignedRec = Boolean(c.recommendation && !c.decision);
+        set((s) => ({
+          cases: s.cases.map((x) =>
+            x.id === caseId
+              ? {
+                  ...x,
+                  documents: [...x.documents, ...docs],
+                  status: hadUnsignedRec ? 'queued' : x.status,
+                  recommendation: hadUnsignedRec ? undefined : x.recommendation,
+                  runId: hadUnsignedRec ? undefined : x.runId,
+                  lastActivityAt: now,
+                }
+              : x,
+          ),
+        }));
+        docs.forEach((d) => {
+          appendAudit({
+            ts: now,
+            caseId,
+            caseRef: c.ref,
+            actorType: 'system',
+            actorId: 'SYS-INGEST',
+            actorName: 'Document ingestion service',
+            category: 'case',
+            action: 'Document parsed',
+            detail: `${d.name} · ${d.sizeKb} KB · parse status ${d.parseStatus} · checksum ${d.checksum}. Uploaded by ${state.settings.officer.name}.`,
+            meta: { documentId: d.id, parseStatus: d.parseStatus, checksum: d.checksum, uploaderId: state.settings.officer.id },
+          });
+        });
+        if (hadUnsignedRec) {
+          appendAudit({
+            ts: now,
+            caseId,
+            caseRef: c.ref,
+            actorType: 'human',
+            actorId: state.settings.officer.id,
+            actorName: state.settings.officer.name,
+            category: 'case',
+            action: 'Evidence updated — queued for re-investigation',
+            detail: `${docs.length} supplementary document(s) attached before human sign-off. Prior draft recommendation cleared for fresh verification.`,
+            meta: { attached: docs.length },
+          });
+        }
+        get().addToast({
+          tone: 'success',
+          title: `${docs.length} document${docs.length === 1 ? '' : 's'} attached to ${c.ref}`,
+          description: hadUnsignedRec
+            ? 'New evidence attached. Run the investigation again to update facts, policy checks, and recommendation.'
+            : 'Text extracted in your browser and logged in the audit chain.',
+        });
+      },
+
       startInvestigation: (caseId) => {
         const state = get();
+        if (state.settings.officer.role === 'auditor') {
+          state.addToast({
+            tone: 'error',
+            title: 'Read-only role',
+            description: 'Auditors cannot start investigations. Switch to Intake, Reviewing Officer, or Supervisor in Governance.',
+          });
+          return;
+        }
         if (state.activeRunId) {
           state.addToast({
             tone: 'warning',

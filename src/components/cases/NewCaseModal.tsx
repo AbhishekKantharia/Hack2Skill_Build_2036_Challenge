@@ -212,6 +212,7 @@ export function NewCaseModal({ open, onClose }: { open: boolean; onClose: () => 
       policyCodes,
       documents,
     });
+    if (!id) return;
     if (investigate) {
       startInvestigation(id);
       navigate(`/control-room?case=${id}`);
@@ -548,9 +549,27 @@ export function NewCaseModal({ open, onClose }: { open: boolean; onClose: () => 
 
 export function NewCaseLauncher({ label = 'New case' }: { label?: string }) {
   const [open, setOpen] = useState(false);
+  const role = useAppStore((s) => s.settings.officer.role);
+  const addToast = useAppStore((s) => s.addToast);
+  const isAuditor = role === 'auditor';
   return (
     <>
-      <Button variant="primary" icon={Plus} onClick={() => setOpen(true)}>
+      <Button
+        variant="primary"
+        icon={Plus}
+        onClick={() => {
+          if (isAuditor) {
+            addToast({
+              tone: 'error',
+              title: 'Read-only role',
+              description: 'Auditors cannot register new cases. Switch role in Governance.',
+            });
+            return;
+          }
+          setOpen(true);
+        }}
+        title={isAuditor ? 'Auditor role has read-only access' : undefined}
+      >
         {label}
       </Button>
       <NewCaseModal open={open} onClose={() => setOpen(false)} />

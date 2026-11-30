@@ -14,7 +14,7 @@ import {
 import { useAppStore } from '@/store/useAppStore';
 import { ALL_NAV_ITEMS } from '@/components/layout/nav';
 import { POLICIES, CASE_TYPE_META } from '@/data/policies';
-import { cn, formatDate } from '@/lib/utils';
+import { cn, formatDate, maskName } from '@/lib/utils';
 import { Kbd, StatusBadge } from '@/components/ui/core';
 
 interface Result {
@@ -32,6 +32,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const [index, setIndex] = useState(0);
   const navigate = useNavigate();
   const cases = useAppStore((s) => s.cases);
+  const privacyMode = useAppStore((s) => s.settings.privacyMode);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -70,7 +71,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       .map((c) => ({
         id: `case-${c.id}`,
         label: `${c.ref} · ${c.title}`,
-        detail: `${c.applicant.name} · ${c.department}`,
+        detail: `${privacyMode ? maskName(c.applicant.name) : c.applicant.name} · ${c.department}`,
         group: 'Cases',
         icon: FileSearch,
         badge: <StatusBadge status={c.status} />,
@@ -103,7 +104,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     }).slice(0, 5);
 
     return [...(q ? caseResults : pages), ...(q ? pages : caseResults), ...policyResults];
-  }, [query, cases, navigate, onClose]);
+  }, [query, cases, privacyMode, navigate, onClose]);
 
   useEffect(() => setIndex(0), [query]);
 

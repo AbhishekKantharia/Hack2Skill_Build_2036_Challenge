@@ -206,5 +206,9 @@ export function redactPII(text: string): string {
     .replace(/\b[0-9]{4}\s?[0-9]{4}\s?[0-9]{4}\b/g, '•••• •••• ••••')
     .replace(/\b[\w.+-]+@[\w-]+\.[\w.]+\b/g, '•••••@•••••')
     .replace(/(?<!\d)(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)/g, '+91 ••••• •••••')
-    .replace(/\bACC[- ]?\d{6,}\b/gi, 'ACC-••••••');
+    .replace(/\bACC[- ]?\d{6,}\b/gi, 'ACC-••••••')
+    .replace(/(\b(?:Applicant|Legal|Buyer)\s+Name:\s*)([^\n,]+)/gi, '$1••••• [redacted]')
+    .replace(/(\bApplicant:\s*)([^\n,]+)/gi, '$1••••• [redacted]')
+    .replace(/((?:\b(?:Premises|GST|Registered|Residential|Mailing)\s+)?Address\s*:\s*)([^\n]+)/gi, '$1••••• [address redacted]')
+    .replace(/(,\s*address\s+)([^.;\n]+)/gi, '$1••••• [address redacted]');
 }

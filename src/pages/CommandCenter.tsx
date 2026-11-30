@@ -209,7 +209,7 @@ export function CommandCenter() {
       </section>
 
       <div className="grid gap-5 xl:grid-cols-[1.55fr_1fr]">
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           {/* Decision queue */}
           <section className="glass overflow-hidden">
             <PanelHeader
@@ -371,7 +371,7 @@ export function CommandCenter() {
         </div>
 
         {/* Right rail */}
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <section className="glass overflow-hidden">
             <PanelHeader title="Risk distribution" subtitle="All recommendations on record" icon={ShieldAlert} />
             <div className="px-4 pb-2 pt-3">

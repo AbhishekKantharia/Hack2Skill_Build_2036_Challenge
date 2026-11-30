@@ -186,7 +186,9 @@ export function evidenceCoverageData(cases: CaseRecord[]) {
   return cases
     .filter((c) => c.recommendation)
     .map((c) => ({
-      ref: c.ref.replace('AG-2026-', ''),
+      // Avoid `ref` key: Recharts 3 spreads data entry properties onto shape elements,
+      // which triggers React's reserved string-ref runtime error on function components.
+      label: c.ref.replace(/^AG-\d{4}-/, ''),
       refFull: c.ref,
       coverage: c.recommendation
         ? Math.round(
