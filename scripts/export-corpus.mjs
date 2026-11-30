@@ -20,7 +20,7 @@ await build({
   stdin: {
     contents: `
       export { POLICIES, CASE_TYPE_META } from './src/data/policies';
-      export { SAMPLE_CASES, OFFICERS } from './src/data/sample';
+      export { SAMPLE_CASES, OFFICERS, SAMPLE_DECISION_META } from './src/data/sample';
       export {
         ALIASES, LABELS, DATE_KEYS, BOOLEAN_KEYS, NUMERIC_KEYS,
         CONTRADICTION_KEYS, CONSERVATIVE_HIGH, CONSERVATIVE_LOW,
@@ -58,6 +58,7 @@ const sample = {
   note: 'Seeded demonstration cases. Applicant identities are fictional.',
   defaultOfficerId: corpus.DEFAULT_OFFICER_ID,
   officers: corpus.OFFICERS,
+  decisionMeta: corpus.SAMPLE_DECISION_META,
   cases: corpus.SAMPLE_CASES,
 };
 await writeFile(resolve(dataDir, 'sample-cases.json'), JSON.stringify(sample, null, 2) + '\n');

@@ -16,5 +16,8 @@ backend/.pytest_cache
 .pytest_cache
 coverage
 .vite
+.cache
+*.db
+*.sqlite3
 playwright-report
 test-results

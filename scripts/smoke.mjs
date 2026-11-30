@@ -91,10 +91,6 @@ const decided = await page.evaluate(() => {
     hasDecision: Boolean(c.decision),
     signedBy: c.decision?.officerName,
     lastAudit: state.audit[state.audit.length - 1].action,
-    chainValid: (() => {
-      const { createHash } = {};
-      return 'checked-in-app';
-    })(),
   };
 });
 console.log(`${decided.hasDecision ? 'PASS' : 'FAIL'} decision recorded`, JSON.stringify(decided));

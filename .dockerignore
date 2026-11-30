@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+.git
+.gitignore
+.cache
+.vite
+__pycache__
+*.pyc
+.venv
+venv
+*.db
+*.log
+.pytest_cache
+playwright-report
+test-results
+README.md

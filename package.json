@@ -9,7 +9,11 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
-    "lint": "tsc -b --pretty false"
+    "lint": "tsc -b --pretty false",
+    "export:policies": "node scripts/export-corpus.mjs",
+    "parity": "node scripts/parity-check.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test:api": "python -m pytest -c backend/pytest.ini"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.1.0",
