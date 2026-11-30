@@ -23,6 +23,15 @@ import { buildTraceSteps, type TraceStep } from '@/lib/trace';
 import { makeAuditEntry, type AuditDraft } from '@/lib/audit';
 import { addHours, isoNow, uid } from '@/lib/utils';
 
+const ROLES: Role[] = ['intake_officer', 'reviewing_officer', 'supervisor', 'auditor'];
+
+export function normalizeRole(raw?: string | null): Role {
+  if (!raw) return 'reviewing_officer';
+  const v = raw.trim().toLowerCase().replace(/[\s-]+/g, '_');
+  const hit = ROLES.find((r) => r === v || r.replace(/_officer$/, '') === v);
+  return hit ?? 'reviewing_officer';
+}
+
 export interface DecisionInput {
   action: 'approve' | 'edit' | 'escalate';
   finalDecision: Decision;
@@ -48,26 +57,8 @@ interface AppState {
   setToken: (t?: string) => void;
   setProfile: (p?: { sub: string; name: string; email: string; role: string }) => void;
   isAuthenticated: () => boolean;
-  cases: CaseRecord[];
-  runs: InvestigationRun[];
-  audit: AuditEntry[];
-  agentStats: Record<AgentId, AgentRuntimeStat>;
-  settings: Settings;
-  toasts: ToastMessage[];
-  activeRunId: string | null;
-  createCase: (draft: CaseDraft) => string;
-  attachDocuments: (caseId: string, docs: CaseDocument[]) => void;
-  startInvestigation: (caseId: string) => void;
-  cancelInvestigation: (caseId: string) => void;
-  accelerateInvestigation: (caseId: string) => void;
-  submitDecision: (caseId: string, input: DecisionInput) => void;
-  updateSettings: (partial: Partial<Settings>) => void;
-  setRole: (role: Role) => void;
-  recoverInterrupted: () => void;
-  resetDemo: () => void;
-  addToast: (toast: Omit<ToastMessage, 'id'>) => string;
-  removeToast: (id: string) => void;
-
+  authReady: boolean;
+  setAuthReady: (v: boolean) => void;
   cases: CaseRecord[];
   runs: InvestigationRun[];
   audit: AuditEntry[];
@@ -140,6 +131,30 @@ export const useAppStore = create<AppState>()(
       settings: DEFAULT_SETTINGS,
       toasts: [],
       activeRunId: null,
+      auth: { token: undefined, profile: undefined },
+      authReady: false,
+
+      setAuthReady: (v) => set({ authReady: v }),
+
+      setToken: (t) => set((s) => ({ auth: { ...s.auth, token: t } })),
+
+      setProfile: (p) =>
+        set((s) => ({
+          auth: { ...s.auth, profile: p },
+          settings: p
+            ? {
+                ...s.settings,
+                officer: {
+                  ...s.settings.officer,
+                  name: p.name || s.settings.officer.name,
+                  email: p.email || s.settings.officer.email,
+                  role: normalizeRole(p.role),
+                },
+              }
+            : s.settings,
+        })),
+
+      isAuthenticated: () => Boolean(get().auth.token),
 
       addToast: (toast) => {
         const id = uid('toast');
@@ -702,6 +717,7 @@ export const useAppStore = create<AppState>()(
         runs: state.runs,
         agentStats: state.agentStats,
         settings: state.settings,
+        auth: state.auth,
       }),
     },
   ),

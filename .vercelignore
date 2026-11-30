@@ -1,0 +1,12 @@
+backend
+.kilo
+node_modules
+.git
+dist
+scripts
+deploy
+Dockerfile
+docker-compose.yml
+.pytest_cache
+**/__pycache__
+*.pyc

@@ -9,6 +9,15 @@ page.on('console', (msg) => {
 });
 page.on('pageerror', (err) => errors.push(`[pageerror] ${err.message}`));
 
+// Auth is required by default; if the login screen appears, enter demo mode.
+async function ensureAuthed(p) {
+  const btn = p.getByRole('button', { name: /continue in demo mode/i });
+  if (await btn.count()) {
+    await btn.first().click();
+    await p.waitForTimeout(500);
+  }
+}
+
 const routes = [
   ['/', 'AI does the investigation'],
   ['/control-room', 'Case under investigation'],
@@ -24,6 +33,7 @@ const routes = [
 let failed = 0;
 for (const [path, marker] of routes) {
   await page.goto(`http://localhost:5173${path}`, { waitUntil: 'networkidle' });
+  await ensureAuthed(page);
   await page.waitForTimeout(500);
   const text = (await page.locator('body').innerText()).toLowerCase();
   const ok = text.includes(marker.toLowerCase());
@@ -33,6 +43,7 @@ for (const [path, marker] of routes) {
 
 // Command palette
 await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
+await ensureAuthed(page);
 await page.keyboard.press('Control+k');
 await page.waitForTimeout(400);
 let paletteVisible = await page.getByPlaceholder(/search cases/i).count();
@@ -42,6 +53,7 @@ await page.keyboard.press('Escape');
 
 // Full investigation on a queued case
 await page.goto('http://localhost:5173/cases/case-0144', { waitUntil: 'networkidle' });
+await ensureAuthed(page);
 await page.getByRole('button', { name: 'Run investigation' }).first().click();
 await page.waitForTimeout(900);
 const runUrl = page.url();
@@ -75,6 +87,7 @@ if (!caseState.decision) failed += 1;
 
 // Approve it
 await page.goto('http://localhost:5173/approvals?case=case-0144', { waitUntil: 'networkidle' });
+await ensureAuthed(page);
 await page.getByRole('button', { name: 'Draft reasoning from evidence' }).click();
 await page.getByRole('button', { name: 'Review & sign decision' }).click();
 await page.waitForTimeout(400);
@@ -98,6 +111,7 @@ if (!decided.hasDecision) failed += 1;
 
 // Create case with demo pack
 await page.goto('http://localhost:5173/cases', { waitUntil: 'networkidle' });
+await ensureAuthed(page);
 await page.getByRole('button', { name: 'New case' }).first().click();
 await page.waitForTimeout(300);
 await page.getByLabel('Case title').fill('Fire NOC renewal for lakeside kitchen');
@@ -116,6 +130,7 @@ if (!created) failed += 1;
 
 // Privacy toggle
 await page.goto('http://localhost:5173/governance', { waitUntil: 'networkidle' });
+await ensureAuthed(page);
 await page.getByRole('switch').first().click();
 await page.waitForTimeout(500);
 const privacy = await page.evaluate(() => JSON.parse(localStorage.getItem('agentgrid-v1')).state.settings.privacyMode);
@@ -124,6 +139,7 @@ if (!privacy) failed += 1;
 
 // Audit chain remains valid after human decisions
 await page.goto('http://localhost:5173/audit', { waitUntil: 'networkidle' });
+await ensureAuthed(page);
 await page.waitForTimeout(600);
 const auditText = (await page.locator('body').innerText()).toLowerCase();
 const chainOk = auditText.includes('chain valid') && !auditText.includes('chain broken');

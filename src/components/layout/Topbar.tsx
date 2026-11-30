@@ -9,6 +9,7 @@ import {
   Eye,
   EyeOff,
   FlaskConical,
+  LogOut,
   Menu,
   Search,
   ShieldAlert,
@@ -16,6 +17,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
+import { signOut, isOidcEnabled } from '@/lib/auth';
 import { PAGE_META } from '@/components/layout/nav';
 import { Avatar, Badge, Kbd, Tooltip } from '@/components/ui/core';
 import { cn, formatHours, relativeTime } from '@/lib/utils';
@@ -33,7 +35,21 @@ export function Topbar({
   const privacyMode = useAppStore((s) => s.settings.privacyMode);
   const updateSettings = useAppStore((s) => s.updateSettings);
   const cases = useAppStore((s) => s.cases);
+  const setToken = useAppStore((s) => s.setToken);
+  const setProfile = useAppStore((s) => s.setProfile);
+  const setAuthReady = useAppStore((s) => s.setAuthReady);
   const [notifOpen, setNotifOpen] = useState(false);
+
+  const handleSignOut = () => {
+    setToken(undefined);
+    setProfile(undefined);
+    setAuthReady(true);
+    if (isOidcEnabled()) {
+      signOut().catch(() => navigate('/login'));
+    } else {
+      navigate('/login');
+    }
+  };
   const [read, setRead] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
 
@@ -218,6 +234,15 @@ export function Topbar({
             </div>
             <ChevronDown size={11} className="hidden text-slate-600 xl:block" />
           </NavLink>
+          <Tooltip label="Sign out">
+            <button
+              onClick={handleSignOut}
+              className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-white/[0.06] hover:text-slate-200"
+              aria-label="Sign out"
+            >
+              <LogOut size={14} />
+            </button>
+          </Tooltip>
         </div>
       </div>
     </header>

@@ -14,17 +14,32 @@ import { CaseWorkspace } from '@/pages/CaseWorkspace';
 import { ApprovalsPage } from '@/pages/Approvals';
 import { AuditPage } from '@/pages/Audit';
 import { AnalyticsPage } from '@/pages/Analytics';
+import { Login } from '@/pages/Login';
 import { OidcCallback } from '@/pages/OidcCallback';
 import { GovernancePage } from '@/pages/Governance';
 import { NotFoundPage } from '@/pages/NotFound';
+
+function Splash() {
+  return (
+    <div className="grid min-h-screen place-items-center">
+      <div className="flex flex-col items-center gap-3">
+        <span className="h-6 w-6 animate-spin rounded-full border-2 border-blue-400/30 border-t-blue-400" />
+        <p className="text-xs uppercase tracking-[0.2em] text-slate-500">AgentGrid</p>
+      </div>
+    </div>
+  );
+}
 
 export function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const location = useLocation();
   const recoverInterrupted = useAppStore((s) => s.recoverInterrupted);
+  const authReady = useAppStore((s) => s.authReady);
+  const isAuthenticated = useAppStore((s) => s.isAuthenticated());
 
-  useEffect(() => { initAuth();
+  useEffect(() => {
+    initAuth();
     recoverInterrupted();
     // Recovery runs once per app boot; the store guards no-op cases itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -45,6 +60,18 @@ export function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  if (!authReady) return <Splash />;
+
+  const isCallback = location.pathname === '/oidc-callback';
+  if (!isAuthenticated && !isCallback) {
+    return (
+      <>
+        <Login />
+        <Toaster />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen">

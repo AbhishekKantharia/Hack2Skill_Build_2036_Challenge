@@ -164,7 +164,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>. Everything works offline: nine seeded cases, document parsing, investigations, approvals, audit chain and analytics. State persists in `localStorage` under `agentgrid-v1`.
+Open <http://localhost:5173>. Sign in with SSO or click **Continue in demo mode** (simulation identity). Everything then works offline: nine seeded cases, document parsing, investigations, approvals, audit chain and analytics. State persists in `localStorage` under `agentgrid-v1`.
 
 ```bash
 npm run build      # typecheck + production bundle
@@ -200,6 +200,27 @@ docker compose up --build
 - PostgreSQL: `localhost:5432` · Redis: `localhost:6379`
 
 The Compose stack runs the UI as a static build; the app itself still uses the in-browser engine. The API is there to exercise the server-side contracts, RBAC and audit chain.
+
+---
+
+## Deployment
+
+### Vercel (frontend SPA — the demo of record)
+
+The app is a Vite SPA; the in-browser engine is the demo, so Vercel serves the static build (the FastAPI service is not deployed there).
+
+1. Import the repository into Vercel. Build command `npm run build`, output directory `dist` (set in `vercel.json`).
+2. `vercel.json` rewrites all routes to `/index.html` so React Router deep links (`/cases/:id`, `/control-room`, `/audit`) resolve.
+3. Set Environment Variables (Production + Preview):
+   - `VITE_OIDC_ENABLED=true`
+   - Auth0: `VITE_AUTH0_DOMAIN=your-tenant.us.auth0.com`, `VITE_AUTH0_CLIENT_ID=<spa-client-id>`
+     (or generic `VITE_OIDC_AUTHORITY` / `VITE_OIDC_CLIENT_ID`)
+   - `VITE_OIDC_REDIRECT_URI=https://<project>.vercel.app/oidc-callback` (must match the IdP client's allowed callback)
+   - In the Auth0 SPA application, set **Allowed Callback URLs** to the deployed `/oidc-callback`, **Allowed Logout URLs** to the site origin, and **Allowed Web Origins** to the site origin.
+4. Deploy via Git integration (auto-build on push) or `vercel --prod`.
+5. Post-deploy: open the URL → sign in with SSO **or** Continue in demo mode → Command Center loads; verify a deep link such as `/cases/case-0142`.
+
+> If you need the FastAPI service, host it separately (Render/Railway/Fly) and set `VITE_API_URL`; the UI currently runs on the in-browser engine regardless.
 
 ---
 
@@ -319,7 +340,7 @@ Implemented here:
 
 Deliberately **not** claimed, and required before real deployment:
 
-- OIDC/SSO integration and key rotation (the demo token endpoint must be removed).
+- OIDC/SSO is implemented (`oidc-client-ts`) and **enabled by default** — sign-in is required. Configure `VITE_OIDC_*` (see `.env.example`) and the IdP client's allowed callback. The login screen always offers **Continue in demo mode** so the demonstration is never blocked if the IdP is unreachable. The API's demo token endpoint must still be removed in production.
 - Database-level append-only enforcement and external anchoring of the chain head.
 - Field-level encryption and a managed KMS.
 - OCR for scanned documents (they are currently marked unreadable rather than guessed).
