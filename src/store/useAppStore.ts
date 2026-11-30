@@ -670,7 +670,7 @@ function applyStep(proc: ActiveProcess, step: TraceStep, accelerated: boolean): 
       caseRef: proc.analysis.caseRecord.ref,
       actorType: 'agent',
       actorId: step.agent,
-      actorName,
+      actorName: agentName,
       category: step.agent === 'policy' ? 'retrieval' : 'agent',
       action:
         step.agent === 'planner'

@@ -3,7 +3,7 @@ import { auditHash, stableHash } from '@/lib/utils';
 
 export const GENESIS_HASH = 'GENESIS-AGENTGRID-0000';
 
-export type AuditDraft = Omit<AuditEntry, 'id' | 'seq' | 'hash' | 'prevHash'> & { ts?: string };
+export type AuditDraft = Omit<AuditEntry, 'id' | 'seq' | 'hash' | 'prevHash' | 'ts'> & { ts?: string };
 
 export function makeAuditEntry(previous: AuditEntry | undefined, draft: AuditDraft): AuditEntry {
   const seq = previous ? previous.seq + 1 : 0;

@@ -143,8 +143,8 @@ export function AnalyticsPage() {
       {liveScope && (
         <div className="mb-4">
           <SimulationCallout title="Session scope" tone="blue" icon={Activity}>
-            This view isolates runs, agent events and durations produced since the app was opened. Seeded case history is
-            excluded from run telemetry but still visible in the portfolio scope.
+            Session scope foregrounds run telemetry and measured agent statistics. Portfolio case counts remain visible
+            because every run belongs to a real case in this workspace; seeded history is never presented as session activity.
           </SimulationCallout>
         </div>
       )}

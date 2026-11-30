@@ -1,0 +1,1169 @@
+{
+  "generatedFrom": "src/data/policies.ts",
+  "note": "Demonstration instruments written for AgentGrid. Not real statutes.",
+  "caseTypeMeta": {
+    "permit": {
+      "label": "Permit & Licence",
+      "icon": "file-badge",
+      "tone": "blue",
+      "defaultPolicies": [
+        "AG-PER-004",
+        "AG-DOC-003"
+      ],
+      "department": "Municipal Licensing Authority"
+    },
+    "grievance": {
+      "label": "Public Grievance",
+      "icon": "messages",
+      "tone": "violet",
+      "defaultPolicies": [
+        "AG-GRV-002"
+      ],
+      "department": "Office of Public Grievances"
+    },
+    "benefits": {
+      "label": "Benefits Eligibility",
+      "icon": "heart-handshake",
+      "tone": "emerald",
+      "defaultPolicies": [
+        "AG-BEN-012",
+        "AG-DOC-003"
+      ],
+      "department": "Department of Social Welfare"
+    },
+    "compliance": {
+      "label": "Regulatory Compliance",
+      "icon": "shield-check",
+      "tone": "amber",
+      "defaultPolicies": [
+        "AG-ENV-009"
+      ],
+      "department": "State Pollution Control Board"
+    },
+    "verification": {
+      "label": "Document Verification",
+      "icon": "scan-search",
+      "tone": "rose",
+      "defaultPolicies": [
+        "AG-PROC-001",
+        "AG-DOC-003"
+      ],
+      "department": "State Procurement Board"
+    }
+  },
+  "policies": [
+    {
+      "code": "AG-PER-004",
+      "title": "Trade & Business Licensing Rules, 2026",
+      "authority": "Directorate of Municipal Licensing",
+      "version": "v3.2",
+      "effectiveFrom": "2026-01-01",
+      "caseTypes": [
+        "permit"
+      ],
+      "summary": "Eligibility, safety clearances and documentary requirements for new and renewed trade licences.",
+      "sections": [
+        {
+          "id": "4.2",
+          "heading": "Zoning and premises eligibility",
+          "text": "A trade licence may be issued only where the premises fall within a zone classified for commercial use under the approved master plan. Mixed-use premises require a separate zoning clearance. The licensing officer must verify the zoning classification against the latest municipal zoning register before issuing or renewing a licence.",
+          "tags": [
+            "zoning",
+            "commercial",
+            "premises",
+            "eligibility",
+            "master plan"
+          ]
+        },
+        {
+          "id": "4.3",
+          "heading": "Minimum premises area",
+          "text": "Food-service establishments shall provide a minimum operational area of 250 square feet, excluding storage and washrooms. Premises below the minimum may be considered for a reduced-scope licence at the discretion of the licensing officer.",
+          "tags": [
+            "area",
+            "square feet",
+            "food service",
+            "premises"
+          ]
+        },
+        {
+          "id": "4.5",
+          "heading": "Fire safety clearance",
+          "text": "A valid fire safety no-objection certificate (NOC) is a material condition for every trade licence involving public occupancy. Where the NOC has lapsed, the licensing officer may grant a conditional renewal of up to thirty days, limited to non-expansion of operations, provided the applicant submits a renewal application and an inspection request. A lapsed NOC shall not be treated as a valid clearance.",
+          "tags": [
+            "fire",
+            "noc",
+            "safety",
+            "expiry",
+            "conditional",
+            "public occupancy"
+          ]
+        },
+        {
+          "id": "4.8",
+          "heading": "Sanitation and staff welfare",
+          "text": "Applicants must hold a current sanitation certificate issued by the municipal health authority and must maintain drinking water, waste segregation and staff washroom facilities in accordance with the Public Health Code. Lapses are advisory and do not by themselves invalidate a licence.",
+          "tags": [
+            "sanitation",
+            "health",
+            "waste",
+            "staff welfare",
+            "certificate"
+          ]
+        },
+        {
+          "id": "5.1",
+          "heading": "Fee payment",
+          "text": "The prescribed licence fee, including any late-renewal surcharge, must be paid before a licence is issued. Payment receipts must reference the application number.",
+          "tags": [
+            "fee",
+            "payment",
+            "receipt",
+            "surcharge"
+          ]
+        },
+        {
+          "id": "5.2",
+          "heading": "Proof of lawful occupancy",
+          "text": "The applicant must provide ownership proof or a registered lease deed for the premises covering the proposed licence period. A tax receipt alone is not sufficient evidence of lawful occupancy.",
+          "tags": [
+            "ownership",
+            "lease",
+            "occupancy",
+            "document",
+            "premises"
+          ]
+        },
+        {
+          "id": "5.3",
+          "heading": "Identity verification",
+          "text": "For companies and partnerships, the authorised signatory must complete identity verification and submit board authorisation. Verification against the authoritative business registry is required for a material identity claim.",
+          "tags": [
+            "identity",
+            "signatory",
+            "board",
+            "verification",
+            "registry"
+          ]
+        },
+        {
+          "id": "6.3",
+          "heading": "Conditional approvals and cure period",
+          "text": "Where a material but non-disqualifying condition is unmet, the licensing officer may approve the application subject to written conditions and a cure period not exceeding thirty days. The order must record each condition, the responsible party and the consequence of non-compliance.",
+          "tags": [
+            "conditional",
+            "cure period",
+            "material",
+            "conditions",
+            "approval"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "per-zoning",
+          "title": "Commercial zoning verified",
+          "description": "Premises must be classified for commercial use.",
+          "severity": "blocking",
+          "factKey": "zoning_class",
+          "op": "eq",
+          "value": "commercial",
+          "weight": 25,
+          "sectionId": "4.2",
+          "failureDetail": "The declared zoning class does not support commercial trade use.",
+          "passDetail": "Zoning register confirms commercial classification.",
+          "question": "What is the current zoning classification of the premises?"
+        },
+        {
+          "id": "per-fire-noc",
+          "title": "Fire safety NOC is current",
+          "description": "A valid, unexpired fire safety NOC is required for public occupancy.",
+          "severity": "material",
+          "factKey": "fire_noc_expiry",
+          "op": "valid_after",
+          "weight": 22,
+          "sectionId": "4.5",
+          "failureDetail": "The fire safety NOC has lapsed. Section 4.5 permits a 30-day conditional renewal but not unrestricted approval.",
+          "passDetail": "Fire safety NOC is valid for the proposed licence period.",
+          "question": "Has the fire safety NOC been renewed and what is its new expiry date?",
+          "condition": "Submit a renewed fire safety NOC and inspection request within 30 days; operations may not expand in the interim."
+        },
+        {
+          "id": "per-fee",
+          "title": "Licence fee paid",
+          "description": "Fee and late-renewal surcharge must be paid.",
+          "severity": "material",
+          "factKey": "fee_paid",
+          "op": "eq",
+          "value": true,
+          "weight": 10,
+          "sectionId": "5.1",
+          "failureDetail": "No valid fee receipt was found for this application.",
+          "passDetail": "Fee receipt is recorded against the application number.",
+          "question": "Please provide the licence fee receipt referencing the application number."
+        },
+        {
+          "id": "per-ownership",
+          "title": "Lawful occupancy evidenced",
+          "description": "Ownership proof or registered lease deed is required.",
+          "severity": "material",
+          "factKey": "ownership_proof",
+          "op": "eq",
+          "value": true,
+          "weight": 10,
+          "sectionId": "5.2",
+          "failureDetail": "Proof of lawful occupancy is missing from the file.",
+          "passDetail": "Ownership proof is present and references the premises.",
+          "question": "Can you provide ownership proof or a registered lease deed for the premises?"
+        },
+        {
+          "id": "per-identity",
+          "title": "Signatory identity verified",
+          "description": "Authorised signatory must pass identity verification.",
+          "severity": "material",
+          "factKey": "identity_verified",
+          "op": "eq",
+          "value": true,
+          "weight": 12,
+          "sectionId": "5.3",
+          "failureDetail": "Authorised signatory verification is not evidenced.",
+          "passDetail": "Authorised signatory verified against the business registry.",
+          "question": "Please complete authorised signatory verification."
+        },
+        {
+          "id": "per-sanitation",
+          "title": "Sanitation certificate current",
+          "description": "Health authority sanitation certificate should be current.",
+          "severity": "advisory",
+          "factKey": "sanitation_cert_expiry",
+          "op": "valid_after",
+          "weight": 6,
+          "sectionId": "4.8",
+          "failureDetail": "The sanitation certificate is missing or expired (advisory only).",
+          "passDetail": "Sanitation certificate is current.",
+          "condition": "Renew the municipal sanitation certificate at the next inspection."
+        },
+        {
+          "id": "per-area",
+          "title": "Minimum premises area",
+          "description": "Food-service premises should meet the 250 sq ft minimum.",
+          "severity": "advisory",
+          "factKey": "premises_area_sqft",
+          "op": "gte",
+          "value": 250,
+          "weight": 4,
+          "sectionId": "4.3",
+          "failureDetail": "Premises area is below the recommended operational minimum.",
+          "passDetail": "Premises exceed the minimum operational area."
+        }
+      ]
+    },
+    {
+      "code": "AG-BLD-006",
+      "title": "Building Plan Sanction Bye-laws, 2025",
+      "authority": "City Planning & Development Authority",
+      "version": "v2.0",
+      "effectiveFrom": "2025-06-01",
+      "caseTypes": [
+        "permit"
+      ],
+      "summary": "Structural safety, setback and zoning requirements for residential building plan sanctions.",
+      "sections": [
+        {
+          "id": "3.1",
+          "heading": "Land-use conformity",
+          "text": "Building plans shall conform to the land-use classification in the sanctioned master plan. Residential construction is permitted only on plots classified residential, mixed-use or residential-cum-commercial.",
+          "tags": [
+            "land use",
+            "residential",
+            "zoning",
+            "master plan"
+          ]
+        },
+        {
+          "id": "3.4",
+          "heading": "Setbacks and tolerances",
+          "text": "A front setback deviation of up to 0.5 metres from the sanctioned plan may be regularised by the sanctioning authority where it does not obstruct the right of way or fire access. Deviations beyond 0.5 metres require a fresh plan submission.",
+          "tags": [
+            "setback",
+            "deviation",
+            "tolerance",
+            "regularisation"
+          ]
+        },
+        {
+          "id": "5.2",
+          "heading": "Structural safety certificate",
+          "text": "Every application for construction above a plinth area of 100 square metres must include a structural safety certificate from a registered structural engineer, valid for the proposed design.",
+          "tags": [
+            "structural",
+            "engineer",
+            "safety",
+            "certificate"
+          ]
+        },
+        {
+          "id": "5.4",
+          "heading": "Ownership and fee",
+          "text": "The applicant must establish ownership of the plot and pay the prescribed scrutiny fee before the plan is taken up for technical review.",
+          "tags": [
+            "ownership",
+            "fee",
+            "plot",
+            "scrutiny"
+          ]
+        },
+        {
+          "id": "7.1",
+          "heading": "Conditions of sanction",
+          "text": "Sanction orders may include conditions relating to setback maintenance, rainwater harvesting and completion certification. Conditions must be communicated in writing to the applicant.",
+          "tags": [
+            "conditions",
+            "sanction",
+            "completion",
+            "rainwater"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "bld-zoning",
+          "title": "Land use conforms to residential zoning",
+          "description": "Plot must be classified for residential construction.",
+          "severity": "blocking",
+          "factKey": "zoning_class",
+          "op": "eq",
+          "value": "residential",
+          "weight": 20,
+          "sectionId": "3.1",
+          "failureDetail": "Plot zoning is not consistent with residential construction.",
+          "passDetail": "Plot is within a residential land-use zone.",
+          "question": "What is the sanctioned land-use classification of the plot?"
+        },
+        {
+          "id": "bld-structural",
+          "title": "Structural safety certificate present",
+          "description": "Registered structural engineer certificate is mandatory.",
+          "severity": "blocking",
+          "factKey": "structural_certificate",
+          "op": "eq",
+          "value": true,
+          "weight": 25,
+          "sectionId": "5.2",
+          "failureDetail": "No valid structural safety certificate was found.",
+          "passDetail": "Structural certificate from a registered engineer is on file.",
+          "question": "Please upload the structural safety certificate from a registered engineer."
+        },
+        {
+          "id": "bld-setback",
+          "title": "Setback deviation within tolerance",
+          "description": "Front setback deviation must not exceed 0.5 m.",
+          "severity": "advisory",
+          "factKey": "setback_deviation",
+          "op": "lte",
+          "value": 0.5,
+          "weight": 8,
+          "sectionId": "3.4",
+          "failureDetail": "Setback deviation exceeds the 0.5 m regularisation tolerance.",
+          "passDetail": "Setback deviation is within the permitted tolerance.",
+          "condition": "Maintain the sanctioned front setback of 3.0 m; no further deviation is permitted."
+        },
+        {
+          "id": "bld-ownership",
+          "title": "Plot ownership established",
+          "description": "Ownership documents must be on file.",
+          "severity": "material",
+          "factKey": "ownership_proof",
+          "op": "eq",
+          "value": true,
+          "weight": 10,
+          "sectionId": "5.4",
+          "failureDetail": "Ownership proof is not evidenced in the submitted file.",
+          "passDetail": "Ownership documents reference the applicant and plot.",
+          "question": "Please provide the sale deed or title document for the plot."
+        },
+        {
+          "id": "bld-fee",
+          "title": "Scrutiny fee paid",
+          "description": "Prescribed scrutiny fee must be paid.",
+          "severity": "material",
+          "factKey": "fee_paid",
+          "op": "eq",
+          "value": true,
+          "weight": 8,
+          "sectionId": "5.4",
+          "failureDetail": "Scrutiny fee receipt not found.",
+          "passDetail": "Scrutiny fee receipt is on file."
+        }
+      ]
+    },
+    {
+      "code": "AG-BEN-012",
+      "title": "Social Security Benefits Eligibility Framework",
+      "authority": "Department of Social Welfare",
+      "version": "v4.1",
+      "effectiveFrom": "2026-04-01",
+      "caseTypes": [
+        "benefits"
+      ],
+      "summary": "Income, disability, residency and duplicate-benefit rules for disability pension and welfare benefits.",
+      "sections": [
+        {
+          "id": "2.1",
+          "heading": "Household income ceiling",
+          "text": "Disability pension is means-tested. Annual household income from all sources must not exceed INR 2,40,000. Income must be evidenced by a certificate issued within the preceding twelve months or by a verified employer statement.",
+          "tags": [
+            "income",
+            "ceiling",
+            "means test",
+            "household",
+            "certificate"
+          ]
+        },
+        {
+          "id": "2.2",
+          "heading": "Benchmark disability",
+          "text": "The applicant must have a benchmark disability of not less than forty percent, certified by a recognised medical authority. Certificates issued under the Rights of Persons with Disabilities Act are accepted.",
+          "tags": [
+            "disability",
+            "forty percent",
+            "medical",
+            "certificate"
+          ]
+        },
+        {
+          "id": "2.3",
+          "heading": "Residency requirement",
+          "text": "The applicant must be ordinarily resident in the State for at least five years preceding the application. Residency may be evidenced by ration card, voter registration or a domicile certificate.",
+          "tags": [
+            "residency",
+            "five years",
+            "domicile",
+            "voter"
+          ]
+        },
+        {
+          "id": "4.1",
+          "heading": "Bank account and disbursement",
+          "text": "Benefits are disbursed only to an Aadhaar-seeded bank account held in the applicant’s name. Joint accounts are accepted only where the applicant is the primary holder.",
+          "tags": [
+            "bank",
+            "aadhaar",
+            "account",
+            "disbursement",
+            "seeded"
+          ]
+        },
+        {
+          "id": "4.2",
+          "heading": "Identity verification",
+          "text": "Identity and address must be verified against an authoritative database. Self-declared details alone are insufficient for a favourable eligibility determination.",
+          "tags": [
+            "identity",
+            "address",
+            "verification",
+            "database",
+            "aadhaar"
+          ]
+        },
+        {
+          "id": "5.4",
+          "heading": "Duplicate benefit prevention",
+          "text": "A benefit shall not be sanctioned where the applicant is already receiving the same benefit from any State or Central scheme. The case worker must query the integrated benefits registry before approval.",
+          "tags": [
+            "duplicate",
+            "benefit",
+            "registry",
+            "sanction",
+            "same scheme"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "ben-income",
+          "title": "Household income within ceiling",
+          "description": "Annual household income must not exceed INR 2,40,000.",
+          "severity": "blocking",
+          "factKey": "annual_income",
+          "op": "lte",
+          "value": 240000,
+          "weight": 30,
+          "sectionId": "2.1",
+          "failureDetail": "Annual household income exceeds the statutory ceiling.",
+          "passDetail": "Annual household income is within the ceiling.",
+          "question": "Please provide a current income certificate issued within the last twelve months.",
+          "hard": true
+        },
+        {
+          "id": "ben-disability",
+          "title": "Benchmark disability certified",
+          "description": "Certified disability must be at least 40%.",
+          "severity": "blocking",
+          "factKey": "disability_percentage",
+          "op": "gte",
+          "value": 40,
+          "weight": 25,
+          "sectionId": "2.2",
+          "failureDetail": "Certified disability is below the 40% benchmark.",
+          "passDetail": "Certified disability meets the benchmark.",
+          "question": "Please provide a disability certificate from a recognised medical authority.",
+          "hard": true
+        },
+        {
+          "id": "ben-residency",
+          "title": "State residency of five years",
+          "description": "Applicant must be ordinarily resident for five years.",
+          "severity": "material",
+          "factKey": "residency_years",
+          "op": "gte",
+          "value": 5,
+          "weight": 12,
+          "sectionId": "2.3",
+          "failureDetail": "Residency evidence does not establish five years of ordinary residence.",
+          "passDetail": "Residency of five or more years is evidenced.",
+          "question": "Please provide a domicile certificate or pre-2021 voter registration."
+        },
+        {
+          "id": "ben-bank",
+          "title": "Bank account verified and seeded",
+          "description": "Aadhaar-seeded bank account in applicant name.",
+          "severity": "material",
+          "factKey": "bank_verified",
+          "op": "eq",
+          "value": true,
+          "weight": 10,
+          "sectionId": "4.1",
+          "failureDetail": "The bank account is not verified for direct benefit transfer.",
+          "passDetail": "Bank account is verified and Aadhaar-seeded.",
+          "question": "Please complete bank account verification for direct benefit transfer."
+        },
+        {
+          "id": "ben-identity",
+          "title": "Identity verified against registry",
+          "description": "Identity must be verified authoritatively.",
+          "severity": "material",
+          "factKey": "aadhaar_verified",
+          "op": "eq",
+          "value": true,
+          "weight": 12,
+          "sectionId": "4.2",
+          "failureDetail": "Authoritative identity verification is incomplete.",
+          "passDetail": "Identity is verified against the authoritative registry.",
+          "question": "Please complete Aadhaar-based identity verification."
+        },
+        {
+          "id": "ben-duplicate",
+          "title": "No duplicate benefit active",
+          "description": "Applicant must not already receive the same benefit.",
+          "severity": "blocking",
+          "factKey": "benefit_already_active",
+          "op": "eq",
+          "value": false,
+          "weight": 20,
+          "sectionId": "5.4",
+          "failureDetail": "The integrated benefits registry shows this benefit is already active.",
+          "passDetail": "No duplicate benefit was found in the integrated registry.",
+          "hard": true
+        }
+      ]
+    },
+    {
+      "code": "AG-GRV-002",
+      "title": "Public Grievance Resolution Charter, 2026",
+      "authority": "Office of Public Grievances",
+      "version": "v1.8",
+      "effectiveFrom": "2026-02-01",
+      "caseTypes": [
+        "grievance"
+      ],
+      "summary": "Service standards, verification and closure evidence for municipal public grievances.",
+      "sections": [
+        {
+          "id": "1.2",
+          "heading": "Service level standard",
+          "text": "All municipal grievances shall be acknowledged within 48 hours and resolved within fifteen working days. A grievance that crosses the service level must be escalated to the ward supervisor with a written explanation.",
+          "tags": [
+            "sla",
+            "fifteen days",
+            "acknowledgement",
+            "escalation"
+          ]
+        },
+        {
+          "id": "2.2",
+          "heading": "Jurisdiction check",
+          "text": "The receiving office must confirm that the grievance location falls within its administrative jurisdiction. Out-of-jurisdiction grievances must be transferred within two working days and the citizen informed.",
+          "tags": [
+            "jurisdiction",
+            "ward",
+            "transfer",
+            "location"
+          ]
+        },
+        {
+          "id": "3.1",
+          "heading": "Field verification",
+          "text": "Grievances concerning street lighting, drainage, roads or public safety require a field verification by the ward engineer before closure. The verification note must record the date, location and observed condition.",
+          "tags": [
+            "field verification",
+            "ward engineer",
+            "street lighting",
+            "safety",
+            "roads"
+          ]
+        },
+        {
+          "id": "3.4",
+          "heading": "Safety risk escalation",
+          "text": "Where a grievance presents an immediate risk to life or public safety, the case must be escalated to the duty officer within four hours, notwithstanding the standard resolution period.",
+          "tags": [
+            "safety",
+            "immediate risk",
+            "escalation",
+            "duty officer"
+          ]
+        },
+        {
+          "id": "4.3",
+          "heading": "Closure evidence",
+          "text": "A grievance may be closed only where the resolution is evidenced by a photograph, field note, work order or citizen acknowledgement. An unsupported closure is invalid.",
+          "tags": [
+            "closure",
+            "evidence",
+            "photograph",
+            "work order",
+            "citizen"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "grv-jurisdiction",
+          "title": "Within municipal jurisdiction",
+          "description": "Grievance location must fall in the ward jurisdiction.",
+          "severity": "material",
+          "factKey": "jurisdiction_match",
+          "op": "eq",
+          "value": true,
+          "weight": 10,
+          "sectionId": "2.2",
+          "failureDetail": "Location is outside the receiving ward jurisdiction.",
+          "passDetail": "Location is confirmed within the receiving ward.",
+          "question": "Which ward office has jurisdiction over the reported location?"
+        },
+        {
+          "id": "grv-field",
+          "title": "Field verification completed",
+          "description": "Ward engineer verification is required before closure.",
+          "severity": "material",
+          "factKey": "field_verification_done",
+          "op": "eq",
+          "value": true,
+          "weight": 12,
+          "sectionId": "3.1",
+          "failureDetail": "No ward engineer field verification is on record.",
+          "passDetail": "Field verification note is on record.",
+          "question": "Please attach the ward engineer field verification note."
+        },
+        {
+          "id": "grv-safety",
+          "title": "No unresolved safety risk",
+          "description": "Immediate safety risks require duty-officer escalation.",
+          "severity": "advisory",
+          "factKey": "safety_risk",
+          "op": "eq",
+          "value": false,
+          "weight": 6,
+          "sectionId": "3.4",
+          "failureDetail": "An immediate safety risk is flagged and requires duty-officer escalation.",
+          "passDetail": "No immediate safety risk is flagged.",
+          "condition": "Escalate to the duty officer within four hours if the safety risk persists."
+        },
+        {
+          "id": "grv-sla",
+          "title": "Within service-level window",
+          "description": "Resolution should occur within 15 working days.",
+          "severity": "advisory",
+          "factKey": "sla_days_elapsed",
+          "op": "lte",
+          "value": 15,
+          "weight": 8,
+          "sectionId": "1.2",
+          "failureDetail": "The grievance has crossed the 15-day service level.",
+          "passDetail": "Case is within the service-level window.",
+          "condition": "Record a written SLA explanation if closure extends beyond 15 working days."
+        },
+        {
+          "id": "grv-evidence",
+          "title": "Closure evidence attached",
+          "description": "Photograph, work order or citizen acknowledgement required.",
+          "severity": "material",
+          "factKey": "resolution_evidence",
+          "op": "eq",
+          "value": true,
+          "weight": 10,
+          "sectionId": "4.3",
+          "failureDetail": "Closure evidence is missing; an unsupported closure is invalid.",
+          "passDetail": "Resolution evidence is attached to the closure note.",
+          "question": "Please attach the closure photograph or completed work order."
+        }
+      ]
+    },
+    {
+      "code": "AG-ENV-009",
+      "title": "Industrial Effluent Compliance Standard, 2026",
+      "authority": "State Pollution Control Board",
+      "version": "v2.6",
+      "effectiveFrom": "2026-03-01",
+      "caseTypes": [
+        "compliance"
+      ],
+      "summary": "Effluent limits, consent validity and monitoring requirements for industrial discharge.",
+      "sections": [
+        {
+          "id": "2.1",
+          "heading": "Consent to operate",
+          "text": "Every industrial unit discharging trade effluent must hold a valid consent to operate. Operations after expiry constitute a contravention and require immediate escalation to the enforcement committee.",
+          "tags": [
+            "consent",
+            "validity",
+            "expiry",
+            "enforcement",
+            "operate"
+          ]
+        },
+        {
+          "id": "3.1",
+          "heading": "Effluent treatment plant",
+          "text": "The effluent treatment plant must be operational whenever manufacturing processes are running. Bypass arrangements are prohibited. The unit must maintain daily operation logs for inspection.",
+          "tags": [
+            "etp",
+            "treatment plant",
+            "operational",
+            "bypass",
+            "logs"
+          ]
+        },
+        {
+          "id": "3.2",
+          "heading": "Discharge limits",
+          "text": "Treated effluent shall not exceed a biochemical oxygen demand of 30 mg/L or a chemical oxygen demand of 250 mg/L at the outlet. Limits apply to the final treated outlet, not to intermediate stages.",
+          "tags": [
+            "bod",
+            "cod",
+            "limits",
+            "discharge",
+            "outlet",
+            "effluent"
+          ]
+        },
+        {
+          "id": "4.1",
+          "heading": "Monitoring frequency",
+          "text": "Units shall submit independent laboratory monitoring results at least once every ninety days. Results from a laboratory accredited by the Board are required for compliance determinations.",
+          "tags": [
+            "monitoring",
+            "ninety days",
+            "accredited",
+            "laboratory",
+            "results"
+          ]
+        },
+        {
+          "id": "4.2",
+          "heading": "Evidentiary conflicts",
+          "text": "Where two monitoring reports conflict, the enforcement officer must treat the higher concentration as the compliance value until a fresh sample is analysed. The conflict must be recorded in the enforcement note.",
+          "tags": [
+            "conflict",
+            "monitoring",
+            "higher concentration",
+            "sample",
+            "evidence"
+          ]
+        },
+        {
+          "id": "5.1",
+          "heading": "Enforcement action",
+          "text": "Where any discharge limit is exceeded or the consent has lapsed, the Board may issue a show-cause notice, impose a levy and require a remediation plan. Continued operation without consent may attract closure.",
+          "tags": [
+            "enforcement",
+            "show cause",
+            "levy",
+            "closure",
+            "remediation"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "env-bod",
+          "title": "BOD within 30 mg/L",
+          "description": "Biochemical oxygen demand must not exceed 30 mg/L.",
+          "severity": "blocking",
+          "factKey": "bod",
+          "op": "lte",
+          "value": 30,
+          "weight": 25,
+          "sectionId": "3.2",
+          "failureDetail": "BOD at the final outlet exceeds the statutory limit.",
+          "passDetail": "BOD is within the discharge limit.",
+          "question": "Please provide a fresh accredited laboratory analysis of the final outlet."
+        },
+        {
+          "id": "env-cod",
+          "title": "COD within 250 mg/L",
+          "description": "Chemical oxygen demand must not exceed 250 mg/L.",
+          "severity": "blocking",
+          "factKey": "cod",
+          "op": "lte",
+          "value": 250,
+          "weight": 20,
+          "sectionId": "3.2",
+          "failureDetail": "COD at the final outlet exceeds the statutory limit.",
+          "passDetail": "COD is within the discharge limit.",
+          "question": "Please provide a fresh accredited laboratory analysis of the final outlet."
+        },
+        {
+          "id": "env-consent",
+          "title": "Consent to operate is valid",
+          "description": "Operations require a current consent to operate.",
+          "severity": "blocking",
+          "factKey": "consent_expiry",
+          "op": "valid_after",
+          "weight": 20,
+          "sectionId": "2.1",
+          "failureDetail": "The consent to operate has lapsed.",
+          "passDetail": "Consent to operate is current.",
+          "question": "Please provide the renewed consent to operate."
+        },
+        {
+          "id": "env-etp",
+          "title": "Effluent treatment plant operational",
+          "description": "ETP must be operational during manufacturing.",
+          "severity": "blocking",
+          "factKey": "etp_operational",
+          "op": "eq",
+          "value": true,
+          "weight": 18,
+          "sectionId": "3.1",
+          "failureDetail": "The effluent treatment plant is not recorded as operational.",
+          "passDetail": "ETP operation logs confirm continuous operation.",
+          "question": "Please provide the ETP operation log for the last 30 days."
+        },
+        {
+          "id": "env-monitoring",
+          "title": "Monitoring report within 90 days",
+          "description": "Independent monitoring must be recent.",
+          "severity": "material",
+          "factKey": "monitoring_date",
+          "op": "within_days",
+          "value": 90,
+          "weight": 8,
+          "sectionId": "4.1",
+          "failureDetail": "The latest monitoring report is older than 90 days.",
+          "passDetail": "Latest monitoring report is within 90 days.",
+          "condition": "Submit a fresh accredited monitoring report within 15 days."
+        },
+        {
+          "id": "env-lab",
+          "title": "Laboratory accreditation valid",
+          "description": "Results must come from a Board-accredited laboratory.",
+          "severity": "material",
+          "factKey": "lab_accredited",
+          "op": "eq",
+          "value": true,
+          "weight": 8,
+          "sectionId": "4.1",
+          "failureDetail": "Laboratory accreditation could not be evidenced.",
+          "passDetail": "Laboratory accreditation is on file.",
+          "question": "Please provide the laboratory accreditation certificate."
+        }
+      ]
+    },
+    {
+      "code": "AG-PROC-001",
+      "title": "Procurement & Contractor Registration Manual",
+      "authority": "State Procurement Board",
+      "version": "v5.0",
+      "effectiveFrom": "2026-01-15",
+      "caseTypes": [
+        "verification",
+        "compliance"
+      ],
+      "summary": "Registration, tax, turnover and integrity requirements for public works contractors.",
+      "sections": [
+        {
+          "id": "2.1",
+          "heading": "Tax registration",
+          "text": "A contractor must hold a valid GST registration and PAN. Registrations must be active on the date of application and must match the legal name of the applicant.",
+          "tags": [
+            "gst",
+            "pan",
+            "tax",
+            "registration",
+            "active",
+            "legal name"
+          ]
+        },
+        {
+          "id": "2.3",
+          "heading": "Labour registrations",
+          "text": "Contractors employing ten or more workers must hold a provident fund registration and a valid labour licence. Missing registrations may be cured within thirty days of intimation.",
+          "tags": [
+            "epf",
+            "provident fund",
+            "labour licence",
+            "workers",
+            "cure"
+          ]
+        },
+        {
+          "id": "2.5",
+          "heading": "Financial capacity",
+          "text": "Applicants must demonstrate average annual turnover of at least INR 2 crore over the preceding three financial years, evidenced by audited accounts.",
+          "tags": [
+            "turnover",
+            "financial",
+            "two crore",
+            "audited",
+            "capacity"
+          ]
+        },
+        {
+          "id": "3.4",
+          "heading": "Integrity and debarment",
+          "text": "A contractor who is debarred or blacklisted by any public authority is ineligible for registration. The Board must query the debarment register before registration.",
+          "tags": [
+            "blacklist",
+            "debarment",
+            "integrity",
+            "ineligible",
+            "register"
+          ]
+        },
+        {
+          "id": "4.1",
+          "heading": "Bid security",
+          "text": "For empanelment, the prescribed bid security must be paid in the approved instrument. The security must remain valid for the entire empanelment period.",
+          "tags": [
+            "bid security",
+            "empanelment",
+            "payment",
+            "instrument"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "proc-gst",
+          "title": "GST registration active",
+          "description": "Valid and active GST registration required.",
+          "severity": "material",
+          "factKey": "gst_valid",
+          "op": "eq",
+          "value": true,
+          "weight": 12,
+          "sectionId": "2.1",
+          "failureDetail": "GST registration is not verified as active.",
+          "passDetail": "GST registration is active and matches the legal name.",
+          "question": "Please provide a current GST registration certificate."
+        },
+        {
+          "id": "proc-pan",
+          "title": "PAN verification",
+          "description": "PAN must be valid and match the applicant.",
+          "severity": "material",
+          "factKey": "pan_valid",
+          "op": "eq",
+          "value": true,
+          "weight": 10,
+          "sectionId": "2.1",
+          "failureDetail": "PAN verification did not succeed.",
+          "passDetail": "PAN is verified against the tax registry.",
+          "question": "Please provide the PAN card of the registered entity."
+        },
+        {
+          "id": "proc-epf",
+          "title": "Provident fund registration",
+          "description": "EPF registration required for 10+ workers.",
+          "severity": "material",
+          "factKey": "epf_registered",
+          "op": "eq",
+          "value": true,
+          "weight": 10,
+          "sectionId": "2.3",
+          "failureDetail": "EPF registration is not evidenced (curable within 30 days).",
+          "passDetail": "EPF registration is on file.",
+          "question": "Please provide the EPF registration certificate for the entity.",
+          "condition": "Complete EPF registration within 30 days of intimation."
+        },
+        {
+          "id": "proc-turnover",
+          "title": "Minimum average turnover",
+          "description": "Average turnover of at least INR 2 crore.",
+          "severity": "material",
+          "factKey": "turnover_crore",
+          "op": "gte",
+          "value": 2,
+          "weight": 15,
+          "sectionId": "2.5",
+          "failureDetail": "Average turnover is below the INR 2 crore threshold.",
+          "passDetail": "Average turnover meets the threshold.",
+          "question": "Please provide audited accounts for the preceding three financial years."
+        },
+        {
+          "id": "proc-debarment",
+          "title": "Not debarred or blacklisted",
+          "description": "Debarment register must show no active exclusion.",
+          "severity": "blocking",
+          "factKey": "blacklisted",
+          "op": "eq",
+          "value": false,
+          "weight": 30,
+          "sectionId": "3.4",
+          "failureDetail": "An active debarment entry matches this contractor.",
+          "passDetail": "No active debarment entry found.",
+          "hard": true
+        },
+        {
+          "id": "proc-bid-security",
+          "title": "Bid security paid",
+          "description": "Prescribed bid security required for empanelment.",
+          "severity": "material",
+          "factKey": "bid_security_paid",
+          "op": "eq",
+          "value": true,
+          "weight": 8,
+          "sectionId": "4.1",
+          "failureDetail": "Bid security has not been received.",
+          "passDetail": "Bid security is recorded.",
+          "question": "Please provide the bid security instrument reference.",
+          "condition": "Submit the prescribed bid security before empanelment."
+        }
+      ]
+    },
+    {
+      "code": "AG-DOC-003",
+      "title": "Document Verification & KYC Standards",
+      "authority": "State e-Governance Authority",
+      "version": "v2.3",
+      "effectiveFrom": "2026-05-01",
+      "caseTypes": [
+        "permit",
+        "benefits",
+        "grievance",
+        "compliance",
+        "verification"
+      ],
+      "summary": "Identity, address and signature matching requirements for electronically submitted documents.",
+      "sections": [
+        {
+          "id": "3.1",
+          "heading": "Name matching",
+          "text": "The applicant name across the application, identity proof and registry extract must match after normalising common legal suffixes and abbreviations. A mismatch is a material discrepancy requiring clarification.",
+          "tags": [
+            "name",
+            "match",
+            "identity",
+            "suffix",
+            "discrepancy"
+          ]
+        },
+        {
+          "id": "3.2",
+          "heading": "Address matching",
+          "text": "The premises address on the application must broadly match the address on the supporting ownership or tax document. Reconcilable formatting differences are acceptable; different localities are not.",
+          "tags": [
+            "address",
+            "match",
+            "premises",
+            "ownership",
+            "locality"
+          ]
+        },
+        {
+          "id": "3.3",
+          "heading": "Validity of identity documents",
+          "text": "Identity documents must be unexpired and machine-readable. Expired documents may be accepted only with a sworn declaration and secondary verification.",
+          "tags": [
+            "identity",
+            "validity",
+            "expiry",
+            "machine readable",
+            "declaration"
+          ]
+        },
+        {
+          "id": "4.1",
+          "heading": "Signature and authorisation",
+          "text": "The application must bear the signature of the applicant or an authorised signatory. Digital signatures must chain to a recognised certifying authority.",
+          "tags": [
+            "signature",
+            "authorised signatory",
+            "digital",
+            "certificate"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "doc-name",
+          "title": "Applicant name matches records",
+          "description": "Names must match after normalisation.",
+          "severity": "material",
+          "factKey": "name_match",
+          "op": "eq",
+          "value": true,
+          "weight": 10,
+          "sectionId": "3.1",
+          "failureDetail": "A material name discrepancy exists across submitted records.",
+          "passDetail": "Applicant name matches across documents after normalisation.",
+          "question": "Please clarify the name discrepancy with a supporting affidavit."
+        },
+        {
+          "id": "doc-address",
+          "title": "Address matches supporting records",
+          "description": "Premises address must match supporting evidence.",
+          "severity": "material",
+          "factKey": "address_match",
+          "op": "eq",
+          "value": true,
+          "weight": 10,
+          "sectionId": "3.2",
+          "failureDetail": "The premises address does not match the supporting record.",
+          "passDetail": "Premises address matches supporting documents.",
+          "question": "Please provide a document evidencing the current premises address."
+        },
+        {
+          "id": "doc-id",
+          "title": "Identity document valid",
+          "description": "Identity documents must be unexpired.",
+          "severity": "material",
+          "factKey": "id_valid",
+          "op": "eq",
+          "value": true,
+          "weight": 8,
+          "sectionId": "3.3",
+          "failureDetail": "An identity document is expired or unverifiable.",
+          "passDetail": "Identity documents are valid.",
+          "question": "Please provide an unexpired identity document."
+        },
+        {
+          "id": "doc-signature",
+          "title": "Signature present",
+          "description": "Application must be signed.",
+          "severity": "advisory",
+          "factKey": "signature_present",
+          "op": "eq",
+          "value": true,
+          "weight": 5,
+          "sectionId": "4.1",
+          "failureDetail": "Signature could not be verified on the application.",
+          "passDetail": "Application carries a verified signature.",
+          "condition": "Submit a signed copy of the application."
+        }
+      ]
+    }
+  ]
+}

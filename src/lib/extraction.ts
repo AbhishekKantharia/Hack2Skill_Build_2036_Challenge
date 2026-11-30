@@ -16,7 +16,7 @@ import { businessDaysBetween, stableHash } from '@/lib/utils';
  * structured facts; unreadable/scanned documents are reported as gaps instead.
  */
 
-const ALIASES: Record<string, string> = {
+export const ALIASES: Record<string, string> = {
   'applicant name': 'applicant_name',
   'name of applicant': 'applicant_name',
   'legal name': 'applicant_name',
@@ -122,7 +122,7 @@ const ALIASES: Record<string, string> = {
   'plan approval ref': 'plan_approval_ref',
 };
 
-const LABELS: Record<string, string> = {
+export const LABELS: Record<string, string> = {
   applicant_name: 'Applicant / legal name',
   premises_address: 'Premises address',
   gst_address: 'GST address',
@@ -147,7 +147,7 @@ const LABELS: Record<string, string> = {
   benefit_already_active: 'Duplicate benefit status',
 };
 
-const DATE_KEYS = new Set([
+export const DATE_KEYS = new Set([
   'fire_noc_expiry',
   'sanitation_cert_expiry',
   'consent_expiry',
@@ -156,7 +156,7 @@ const DATE_KEYS = new Set([
   'declaration_date',
 ]);
 
-const BOOLEAN_KEYS = new Set([
+export const BOOLEAN_KEYS = new Set([
   'fee_paid',
   'ownership_proof',
   'identity_verified',
@@ -181,7 +181,7 @@ const BOOLEAN_KEYS = new Set([
   'structural_certificate',
 ]);
 
-const NUMERIC_KEYS = new Set([
+export const NUMERIC_KEYS = new Set([
   'premises_area_sqft',
   'annual_turnover',
   'turnover_crore',
@@ -195,7 +195,7 @@ const NUMERIC_KEYS = new Set([
   'setback_deviation',
 ]);
 
-const CONTRADICTION_KEYS = new Set([
+export const CONTRADICTION_KEYS = new Set([
   'applicant_name',
   'premises_address',
   'gst_address',
@@ -210,8 +210,8 @@ const CONTRADICTION_KEYS = new Set([
   'consent_expiry',
 ]);
 
-const CONSERVATIVE_HIGH = new Set(['annual_income', 'bod', 'cod', 'monthly_income']);
-const CONSERVATIVE_LOW = new Set(['turnover_crore', 'annual_turnover', 'disability_percentage', 'residency_years']);
+export const CONSERVATIVE_HIGH = new Set(['annual_income', 'bod', 'cod', 'monthly_income']);
+export const CONSERVATIVE_LOW = new Set(['turnover_crore', 'annual_turnover', 'disability_percentage', 'residency_years']);
 
 /** Keys need the higher / lower value used for a conservative determination. */
 export const KEY_LABEL = (key: string): string =>

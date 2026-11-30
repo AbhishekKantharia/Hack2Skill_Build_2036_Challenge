@@ -215,8 +215,8 @@ export function WorkloadBars({
             tick={{ fontSize: 10 }}
           />
           <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(255,255,255,0.025)' }} />
-          <Bar dataKey="open" name="Open cases" fill="#60A5FA" fillOpacity={0.75} radius={[0, 5, 5, 0]} barSize={13} />
-          <Bar dataKey="total" name="All cases" fill="#334155" fillOpacity={0.55} radius={[0, 5, 5, 0]} barSize={13} />
+          <Bar dataKey="open" name="Open cases" fill="#60A5FA" fillOpacity={0.75} radius={[0, 5, 5, 0]} barSize={13} isAnimationActive={false} />
+          <Bar dataKey="total" name="All cases" fill="#334155" fillOpacity={0.55} radius={[0, 5, 5, 0]} barSize={13} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -244,7 +244,7 @@ export function CoverageChart({
           <XAxis dataKey="ref" axisLine={false} tickLine={false} dy={6} tick={{ fontSize: 9 }} />
           <YAxis domain={[0, 100]} axisLine={false} tickLine={false} width={38} tickFormatter={(v) => `${v}%`} />
           <Tooltip content={<ChartTooltip suffix="%" />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
-          <Bar dataKey="coverage" name="Evidence coverage" fill="url(#grad-coverage)" radius={[4, 4, 0, 0]} barSize={20} />
+          <Bar dataKey="coverage" name="Evidence coverage" fill="url(#grad-coverage)" radius={[4, 4, 0, 0]} barSize={20} isAnimationActive={false} />
           <Line
             type="monotone"
             dataKey="confidence"
@@ -280,7 +280,7 @@ export function ProcessingBars({
           <XAxis dataKey="name" axisLine={false} tickLine={false} dy={6} tick={{ fontSize: 9 }} />
           <YAxis axisLine={false} tickLine={false} width={40} tickFormatter={(v) => `${v}h`} />
           <Tooltip content={<ChartTooltip suffix="h" />} cursor={{ fill: 'rgba(255,255,255,0.025)' }} />
-          <Bar dataKey="hours" name="Median hours" fill="url(#grad-hours)" radius={[5, 5, 0, 0]} barSize={34} />
+          <Bar dataKey="hours" name="Median hours" fill="url(#grad-hours)" radius={[5, 5, 0, 0]} barSize={34} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -302,7 +302,7 @@ export function AgentLatencyBars({
           <XAxis dataKey="name" axisLine={false} tickLine={false} dy={6} tick={{ fontSize: 10 }} />
           <YAxis axisLine={false} tickLine={false} width={44} tickFormatter={(v) => `${v}ms`} />
           <Tooltip content={<ChartTooltip suffix="ms" />} cursor={{ fill: 'rgba(255,255,255,0.025)' }} />
-          <Bar dataKey="latency" name="Avg latency" radius={[5, 5, 0, 0]} barSize={26}>
+          <Bar dataKey="latency" name="Avg latency" radius={[5, 5, 0, 0]} barSize={26} isAnimationActive={false}>
             {data.map((entry, i) => (
               <Cell key={entry.name} fill={['#60A5FA', '#A78BFA', '#22D3EE', '#FBBF24', '#34D399'][i % 5]} fillOpacity={0.8} />
             ))}

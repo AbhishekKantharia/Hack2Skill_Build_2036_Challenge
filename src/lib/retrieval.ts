@@ -1,13 +1,13 @@
 import type { CaseRecord, Policy, RetrievalHit } from '@/types';
 import { CASE_TYPE_META } from '@/data/policies';
 
-const STOPWORDS = new Set(
+export const STOPWORDS = new Set(
   'a an and are as at be been but by for from has have if in into is it its may must not of on or shall should that the their this to under where which with within without any all each other such than then there these those we you your applicant application case report document submitted provided please state board authority officer rule rules section.'.split(
     /\s+/,
   ),
 );
 
-const SYNONYMS: Record<string, string[]> = {
+export const SYNONYMS: Record<string, string[]> = {
   fire: ['noc', 'safety', 'occupancy'],
   noc: ['fire', 'clearance', 'certificate'],
   income: ['means', 'ceiling', 'earnings', 'salary'],

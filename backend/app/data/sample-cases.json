@@ -1,0 +1,756 @@
+{
+  "generatedFrom": "src/data/sample.ts",
+  "note": "Seeded demonstration cases. Applicant identities are fictional.",
+  "officers": {
+    "primary": {
+      "id": "OFF-1042",
+      "name": "Ananya Rao",
+      "title": "Senior Reviewing Officer",
+      "department": "Digital Governance Cell",
+      "email": "ananya.rao@agentgrid.demo",
+      "role": "reviewing_officer"
+    }
+  },
+  "cases": [
+    {
+      "origin": "sample",
+      "slaHours": 72,
+      "lastActivityAt": "2026-11-26T23:02:08.144Z",
+      "id": "case-0142",
+      "ref": "AG-2026-0142",
+      "title": "Trade licence renewal — Sundara Foods Pvt Ltd",
+      "type": "permit",
+      "department": "Municipal Licensing Authority",
+      "applicant": {
+        "name": "Sundara Foods Pvt Ltd",
+        "entityType": "company",
+        "contact": "compliance@sundarafoods.example.in",
+        "location": "Indiranagar, Bengaluru"
+      },
+      "description": "Renewal of a food-service trade licence for a 1,450 sq ft restaurant. The applicant has submitted fire safety, sanitation, GST and audited turnover records. Prior licence expired on 31 Oct 2026.",
+      "priority": "high",
+      "status": "awaiting_review",
+      "createdAt": "2026-11-26T13:02:08.141Z",
+      "submittedAt": "2026-11-26T23:02:08.144Z",
+      "dueAt": "2026-12-02T19:02:08.144Z",
+      "jurisdiction": "BBMP East Zone · Ward 80",
+      "channel": "Online single-window portal",
+      "tags": [
+        {
+          "label": "Fire clearance",
+          "tone": "amber"
+        },
+        {
+          "label": "Address mismatch",
+          "tone": "rose"
+        },
+        {
+          "label": "Renewal",
+          "tone": "blue"
+        }
+      ],
+      "policyCodes": [
+        "AG-PER-004",
+        "AG-DOC-003"
+      ],
+      "declaredFacts": {
+        "applicant_name": "Sundara Foods Pvt Ltd",
+        "premises_address": "No. 42, 3rd Cross, Indiranagar, Bengaluru 560038",
+        "gst_address": "No. 42, 3rd Cross, Indiranagar, Bengaluru 560038",
+        "zoning_class": "Commercial",
+        "premises_area_sqft": 1450,
+        "annual_turnover": 12400000,
+        "fee_paid": true,
+        "ownership_proof": true,
+        "identity_verified": true,
+        "signature_present": true,
+        "name_match": true,
+        "address_match": true,
+        "id_valid": true
+      },
+      "documents": [
+        {
+          "id": "doc-ag-2026-0142-trade-licence-application-pdf",
+          "name": "trade-licence-application.pdf",
+          "kind": "pdf",
+          "sizeKb": 284,
+          "uploadedAt": "2026-11-27T16:02:08.145Z",
+          "text": "APPLICATION FOR RENEWAL OF TRADE LICENCE\nForm TL-7 · Municipal Licensing Authority\nApplication No: TL/2026/0142\nApplicant Name: Sundara Foods Pvt Ltd\nPremises Address: No. 42, 3rd Cross, Indiranagar, Bengaluru 560038\nGST Address: No. 42, 3rd Cross, Indiranagar, Bengaluru 560038\nZoning Class: Commercial\nPremises Area (sqft): 1450\nAnnual Turnover (INR): 12,400,000\nFee Paid: Yes\nOwnership Proof: Yes\nIdentity Verified: Yes\nID Valid: Yes\nSignature Present: Yes\nName Match: Yes\nAddress Match: Yes\nDeclaration Date: 2026-11-18",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "e1b850f4e2b6"
+        },
+        {
+          "id": "doc-ag-2026-0142-fire-safety-noc-pdf",
+          "name": "fire-safety-noc.pdf",
+          "kind": "pdf",
+          "sizeKb": 162,
+          "uploadedAt": "2026-11-27T16:02:08.146Z",
+          "text": "FIRE SAFETY NO OBJECTION CERTIFICATE\nIssuing Authority: Karnataka State Fire and Emergency Services\nCertificate No: FSE/2024/8871\nApplicant Name: Sundara Foods Pvt Ltd\nPremises Address: No. 42, 3rd Cross, Indiranagar, Bengaluru 560038\nFire NOC Expiry: 2025-11-30\nOccupancy Type: Restaurant, ground floor\nInspection Note: Annual renewal inspection pending since December 2025.",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "fb11fd97efe5"
+        },
+        {
+          "id": "doc-ag-2026-0142-gst-registration-certificate-pdf",
+          "name": "gst-registration-certificate.pdf",
+          "kind": "pdf",
+          "sizeKb": 121,
+          "uploadedAt": "2026-11-28T16:02:08.146Z",
+          "text": "GOODS AND SERVICES TAX REGISTRATION CERTIFICATE\nGSTIN: 29AABCS1429P1ZK\nLegal Name: Sundara Foods Private Limited\nGST Address: No. 47, 80 Feet Road, Koramangala, Bengaluru 560034\nRegistration Date: 2019-04-01\nGST Status: Active\nGST Valid: Yes\nName Match: Yes\nAddress Match: No",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "915de6f0ea20"
+        },
+        {
+          "id": "doc-ag-2026-0142-sanitation-certificate-pdf",
+          "name": "sanitation-certificate.pdf",
+          "kind": "pdf",
+          "sizeKb": 98,
+          "uploadedAt": "2026-11-28T16:02:08.146Z",
+          "text": "MUNICIPAL HEALTH SANITATION CERTIFICATE\nCertificate No: BBMP/SAN/2026/3391\nApplicant Name: Sundara Foods Pvt Ltd\nPremises Address: No. 42, 3rd Cross, Indiranagar, Bengaluru 560038\nSanitation Cert Expiry: 2027-03-31\nInspection Result: Satisfactory\nInspected By: Health Inspector, Ward 80",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "539c62b6171e"
+        },
+        {
+          "id": "doc-ag-2026-0142-audited-accounts-fy26-pdf",
+          "name": "audited-accounts-fy26.pdf",
+          "kind": "pdf",
+          "sizeKb": 318,
+          "uploadedAt": "2026-11-28T16:02:08.147Z",
+          "text": "AUDITED STATEMENT OF ACCOUNTS — EXTRACT\nFinancial Year: 2025-26\nLegal Name: Sundara Foods Pvt Ltd\nAnnual Turnover (INR): 9,800,000\nAuditor: Rao & Associates, Chartered Accountants\nAudit Opinion: Unqualified\nSigned By: K. Rao, Chartered Accountant",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "0bab2dd48468"
+        }
+      ]
+    },
+    {
+      "origin": "sample",
+      "slaHours": 72,
+      "lastActivityAt": "2026-11-27T21:02:08.147Z",
+      "id": "case-0141",
+      "ref": "AG-2026-0141",
+      "title": "Disability pension eligibility — Meera Krishnan",
+      "type": "benefits",
+      "department": "Department of Social Welfare",
+      "applicant": {
+        "name": "Meera Krishnan",
+        "entityType": "individual",
+        "contact": "meera.k@example.in",
+        "location": "Mysuru, Karnataka"
+      },
+      "description": "First-time application for State disability pension. Applicant submits a 60% benchmark disability certificate, household income certificate and Aadhaar-seeded bank verification.",
+      "priority": "medium",
+      "status": "approved",
+      "createdAt": "2026-11-27T15:02:08.147Z",
+      "submittedAt": "2026-11-27T21:02:08.147Z",
+      "dueAt": "2026-12-04T19:02:08.147Z",
+      "jurisdiction": "Mysuru Urban · South Taluk",
+      "channel": "Benefit portal",
+      "tags": [
+        {
+          "label": "Income verified",
+          "tone": "emerald"
+        },
+        {
+          "label": "No duplicate",
+          "tone": "blue"
+        }
+      ],
+      "policyCodes": [
+        "AG-BEN-012",
+        "AG-DOC-003"
+      ],
+      "declaredFacts": {
+        "applicant_name": "Meera Krishnan",
+        "premises_address": "14, Lake View Colony, Mysuru 570001",
+        "annual_income": 168000,
+        "disability_percentage": 60,
+        "residency_years": 8,
+        "bank_verified": true,
+        "aadhaar_verified": true,
+        "benefit_already_active": false,
+        "name_match": true,
+        "address_match": true,
+        "id_valid": true,
+        "signature_present": true
+      },
+      "documents": [
+        {
+          "id": "doc-ag-2026-0141-pension-application-form-pdf",
+          "name": "pension-application-form.pdf",
+          "kind": "pdf",
+          "sizeKb": 144,
+          "uploadedAt": "2026-11-28T16:02:08.147Z",
+          "text": "APPLICATION FOR DISABILITY PENSION\nScheme: State Disability Pension (SDP-2026)\nApplicant Name: Meera Krishnan\nPremises Address: 14, Lake View Colony, Mysuru 570001\nAnnual Income (INR): 168,000\nDisability Percentage: 60\nResidency Years: 8\nBank Verified: Yes\nAadhaar Verified: Yes\nBenefit Already Active: No\nName Match: Yes\nAddress Match: Yes\nID Valid: Yes\nSignature Present: Yes",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "77fca6b1545f"
+        },
+        {
+          "id": "doc-ag-2026-0141-income-certificate-pdf",
+          "name": "income-certificate.pdf",
+          "kind": "pdf",
+          "sizeKb": 66,
+          "uploadedAt": "2026-11-28T16:02:08.147Z",
+          "text": "INCOME CERTIFICATE\nIssued By: Tahsildar, Mysuru South\nApplicant Name: Meera Krishnan\nPremises Address: 14, Lake View Colony, Mysuru 570001\nAnnual Income (INR): 168,000\nCertificate Valid Till: 2027-03-31",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "70fa7e3e475f"
+        },
+        {
+          "id": "doc-ag-2026-0141-disability-certificate-pdf",
+          "name": "disability-certificate.pdf",
+          "kind": "pdf",
+          "sizeKb": 92,
+          "uploadedAt": "2026-11-28T16:02:08.147Z",
+          "text": "DISABILITY CERTIFICATE\nIssuing Hospital: Mysuru District Hospital\nApplicant Name: Meera Krishnan\nDisability Percentage: 60\nCertificate Type: Benchmark disability\nValid Till: 2029-08-14",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "2af1c1b5de17"
+        },
+        {
+          "id": "doc-ag-2026-0141-bank-verification-slip-pdf",
+          "name": "bank-verification-slip.pdf",
+          "kind": "pdf",
+          "sizeKb": 41,
+          "uploadedAt": "2026-11-29T16:02:08.147Z",
+          "text": "AADHAAR SEEDED BANK ACCOUNT VERIFICATION\nApplicant Name: Meera Krishnan\nBank Verified: Yes\nAccount Status: Active\nBenefit Already Active: No\nVerified By: Direct Benefit Transfer Cell",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "2186c4ac7529"
+        }
+      ],
+      "processingHoursBaseline": 21.4
+    },
+    {
+      "origin": "sample",
+      "slaHours": 72,
+      "lastActivityAt": "2026-11-25T23:02:08.147Z",
+      "id": "case-0139",
+      "ref": "AG-2026-0139",
+      "title": "Industrial effluent compliance — Nova Polymers",
+      "type": "compliance",
+      "department": "State Pollution Control Board",
+      "applicant": {
+        "name": "Nova Polymers Pvt Ltd",
+        "entityType": "company",
+        "contact": "ehs@novapolymers.example.in",
+        "location": "Peenya Industrial Area, Bengaluru"
+      },
+      "description": "Routine effluent monitoring review for a polymer manufacturing unit. Two monitoring reports conflict and the consent to operate lapsed on 31 Aug 2026. Unit continues operation.",
+      "priority": "critical",
+      "status": "escalated",
+      "createdAt": "2026-11-25T17:02:08.147Z",
+      "submittedAt": "2026-11-25T23:02:08.147Z",
+      "dueAt": "2026-12-01T19:02:08.147Z",
+      "jurisdiction": "SPCB Bengaluru Urban · Peenya cluster",
+      "channel": "Inspector upload",
+      "tags": [
+        {
+          "label": "BOD/COD exceedance",
+          "tone": "rose"
+        },
+        {
+          "label": "Consent expired",
+          "tone": "amber"
+        },
+        {
+          "label": "Contradiction",
+          "tone": "violet"
+        }
+      ],
+      "policyCodes": [
+        "AG-ENV-009"
+      ],
+      "declaredFacts": {
+        "applicant_name": "Nova Polymers Pvt Ltd",
+        "premises_address": "Plot 118, Peenya Industrial Area, Bengaluru 560058",
+        "consent_expiry": "2026-08-31",
+        "etp_operational": true,
+        "bod": 42,
+        "cod": 290,
+        "monitoring_date": "2026-11-05",
+        "lab_accredited": true
+      },
+      "documents": [
+        {
+          "id": "doc-ag-2026-0139-consent-to-operate-pdf",
+          "name": "consent-to-operate.pdf",
+          "kind": "pdf",
+          "sizeKb": 204,
+          "uploadedAt": "2026-11-26T16:02:08.147Z",
+          "text": "CONSENT TO OPERATE — RENEWAL RECORD\nIssuing Authority: State Pollution Control Board\nApplicant Name: Nova Polymers Pvt Ltd\nPremises Address: Plot 118, Peenya Industrial Area, Bengaluru 560058\nConsent Expiry: 2026-08-31\nCategory: Red (large)\nETP Operational: Yes\nRenewal Application: Not received as on inspection date",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "a61a60378425"
+        },
+        {
+          "id": "doc-ag-2026-0139-accredited-lab-report-nov-pdf",
+          "name": "accredited-lab-report-nov.pdf",
+          "kind": "pdf",
+          "sizeKb": 176,
+          "uploadedAt": "2026-11-27T16:02:08.148Z",
+          "text": "EFFLUENT ANALYSIS REPORT\nLaboratory: EnviroTest Labs (NABL accredited)\nSample Source: Final treated outlet\nApplicant Name: Nova Polymers Pvt Ltd\nBOD (mg/L): 42\nCOD (mg/L): 290\nMonitoring Date: 2026-11-05\nLab Accredited: Yes\nSample Collected By: SPCB Inspector",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "b8134351bb06"
+        },
+        {
+          "id": "doc-ag-2026-0139-unit-monitoring-summary-sep-pdf",
+          "name": "unit-monitoring-summary-sep.pdf",
+          "kind": "pdf",
+          "sizeKb": 132,
+          "uploadedAt": "2026-11-27T16:02:08.148Z",
+          "text": "UNIT SELF-MONITORING SUMMARY\nPrepared By: Nova Polymers EHS Team\nApplicant Name: Nova Polymers Pvt Ltd\nBOD (mg/L): 26\nCOD (mg/L): 190\nMonitoring Date: 2026-09-18\nLab Accredited: Yes\nNote: Internal composite sample, not collected by the Board.",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "50f2f2a73628"
+        }
+      ],
+      "processingHoursBaseline": 8.2
+    },
+    {
+      "origin": "sample",
+      "slaHours": 72,
+      "lastActivityAt": "2026-11-22T21:02:08.148Z",
+      "id": "case-0137",
+      "ref": "AG-2026-0137",
+      "title": "Streetlight outage — Ward 12, 4th Main Road",
+      "type": "grievance",
+      "department": "Office of Public Grievances",
+      "applicant": {
+        "name": "Ward 12 Residents Association",
+        "entityType": "trust",
+        "contact": "ward12.ra@example.in",
+        "location": "Ward 12, Bengaluru"
+      },
+      "description": "Four consecutive streetlights have been out for eleven days on a school route. Ward engineer attended the site and replaced all four poles. Citizen acknowledgement is attached.",
+      "priority": "low",
+      "status": "awaiting_review",
+      "createdAt": "2026-11-22T16:02:08.148Z",
+      "submittedAt": "2026-11-22T21:02:08.148Z",
+      "dueAt": "2026-12-06T19:02:08.148Z",
+      "jurisdiction": "BBMP South Zone · Ward 12",
+      "channel": "Citizen grievance portal",
+      "tags": [
+        {
+          "label": "Field verified",
+          "tone": "emerald"
+        },
+        {
+          "label": "SLA on track",
+          "tone": "blue"
+        }
+      ],
+      "policyCodes": [
+        "AG-GRV-002"
+      ],
+      "declaredFacts": {
+        "applicant_name": "Ward 12 Residents Association",
+        "premises_address": "12th Main Road, Ward 12, Bengaluru 560078",
+        "jurisdiction_match": true,
+        "safety_risk": false,
+        "field_verification_done": true,
+        "resolution_evidence": true
+      },
+      "documents": [
+        {
+          "id": "doc-ag-2026-0137-grievance-acknowledgement-pdf",
+          "name": "grievance-acknowledgement.pdf",
+          "kind": "pdf",
+          "sizeKb": 88,
+          "uploadedAt": "2026-11-24T16:02:08.148Z",
+          "text": "PUBLIC GRIEVANCE ACKNOWLEDGEMENT\nGrievance No: GRV/W12/2026/0137\nApplicant Name: Ward 12 Residents Association\nPremises Address: 12th Main Road, Ward 12, Bengaluru 560078\nJurisdiction Match: Yes\nSafety Risk: No\nField Verification Done: Yes\nResolution Evidence: Yes\nWard Engineer Note: All four poles replaced and energised on 24 Nov 2026.\nCitizen Acknowledgement: Received on 25 Nov 2026",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "b755cc49c17d"
+        }
+      ]
+    },
+    {
+      "origin": "sample",
+      "slaHours": 72,
+      "lastActivityAt": "2026-11-26T17:02:08.148Z",
+      "id": "case-0135",
+      "ref": "AG-2026-0135",
+      "title": "Contractor empanelment — Deccan Infra Works",
+      "type": "verification",
+      "department": "State Procurement Board",
+      "applicant": {
+        "name": "Deccan Infra Works",
+        "entityType": "company",
+        "contact": "accounts@deccaninfra.example.in",
+        "location": "Peenya, Bengaluru"
+      },
+      "description": "Application for empanelment as a public works contractor. GST and PAN verified, but EPF registration and bid security are outstanding. Debarment register query has not returned a result.",
+      "priority": "high",
+      "status": "awaiting_review",
+      "createdAt": "2026-11-24T14:02:08.148Z",
+      "submittedAt": "2026-11-26T17:02:08.148Z",
+      "dueAt": "2026-12-01T19:02:08.148Z",
+      "jurisdiction": "State Procurement Board · Zone 3",
+      "channel": "Procurement portal",
+      "tags": [
+        {
+          "label": "Registry gap",
+          "tone": "amber"
+        },
+        {
+          "label": "Turnover shortfall",
+          "tone": "rose"
+        },
+        {
+          "label": "EPF pending",
+          "tone": "amber"
+        }
+      ],
+      "policyCodes": [
+        "AG-PROC-001",
+        "AG-DOC-003"
+      ],
+      "declaredFacts": {
+        "applicant_name": "Deccan Infra Works",
+        "registered_address": "Plot 9, Peenya Industrial Area, Bengaluru 560058",
+        "gst_valid": true,
+        "pan_valid": true,
+        "epf_registered": false,
+        "bid_security_paid": false,
+        "turnover_crore": 1.2,
+        "name_match": true,
+        "address_match": true,
+        "id_valid": true,
+        "signature_present": true
+      },
+      "documents": [
+        {
+          "id": "doc-ag-2026-0135-contractor-empanelment-application-pdf",
+          "name": "contractor-empanelment-application.pdf",
+          "kind": "pdf",
+          "sizeKb": 192,
+          "uploadedAt": "2026-11-26T16:02:08.148Z",
+          "text": "APPLICATION FOR CONTRACTOR EMPANELMENT\nForm PB-3 · State Procurement Board\nApplicant Name: Deccan Infra Works\nRegistered Address: Plot 9, Peenya Industrial Area, Bengaluru 560058\nGSTIN: 29AACFD7781Q1Z4\nGST Valid: Yes\nPAN Valid: Yes\nEPF Registered: No\nBid Security Paid: No\nName Match: Yes\nAddress Match: Yes\nID Valid: Yes\nSignature Present: Yes\nDeclaration: Details are true to the best of my knowledge.",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "4f3ca5c2f61c"
+        },
+        {
+          "id": "doc-ag-2026-0135-audited-accounts-three-year-pdf",
+          "name": "audited-accounts-three-year.pdf",
+          "kind": "pdf",
+          "sizeKb": 344,
+          "uploadedAt": "2026-11-26T16:02:08.148Z",
+          "text": "AUDITED FINANCIAL SUMMARY — THREE YEARS\nLegal Name: Deccan Infra Works\nAverage Annual Turnover (INR Cr): 1.2\nFY 2024-25: 1.4 Cr\nFY 2023-24: 1.1 Cr\nFY 2022-23: 1.1 Cr\nAuditor: S. Ramesh & Co.\nAudit Opinion: Qualified (related-party receivables)",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "5a8e93a8a9a7"
+        },
+        {
+          "id": "doc-ag-2026-0135-gst-registration-certificate-pdf",
+          "name": "gst-registration-certificate.pdf",
+          "kind": "pdf",
+          "sizeKb": 112,
+          "uploadedAt": "2026-11-26T16:02:08.148Z",
+          "text": "GOODS AND SERVICES TAX REGISTRATION CERTIFICATE\nGSTIN: 29AACFD7781Q1Z4\nLegal Name: Deccan Infra Works\nRegistered Address: Plot 9, Peenya Industrial Area, Bengaluru 560058\nGST Status: Active\nGST Valid: Yes\nName Match: Yes\nAddress Match: Yes",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "582965e83ae8"
+        }
+      ]
+    },
+    {
+      "origin": "sample",
+      "slaHours": 72,
+      "lastActivityAt": "2026-11-24T23:02:08.148Z",
+      "id": "case-0133",
+      "ref": "AG-2026-0133",
+      "title": "Building plan sanction — Plot 22, Jayanagar",
+      "type": "permit",
+      "department": "City Planning & Development Authority",
+      "applicant": {
+        "name": "R. Venkatesh",
+        "entityType": "individual",
+        "contact": "r.venkatesh@example.in",
+        "location": "Jayanagar, Bengaluru"
+      },
+      "description": "Sanction for a residential building with a 0.3 m front setback deviation. Structural certificate from a registered engineer and ownership documents are on file.",
+      "priority": "low",
+      "status": "approved",
+      "createdAt": "2026-11-24T18:02:08.148Z",
+      "submittedAt": "2026-11-24T23:02:08.148Z",
+      "dueAt": "2026-12-03T19:02:08.148Z",
+      "jurisdiction": "BDA South · Jayanagar",
+      "channel": "Planning portal",
+      "tags": [
+        {
+          "label": "Setback regularised",
+          "tone": "emerald"
+        },
+        {
+          "label": "Structural certified",
+          "tone": "blue"
+        }
+      ],
+      "policyCodes": [
+        "AG-BLD-006"
+      ],
+      "declaredFacts": {
+        "applicant_name": "R. Venkatesh",
+        "premises_address": "Plot 22, 4th Block, Jayanagar, Bengaluru 560011",
+        "zoning_class": "Residential",
+        "setback_deviation": 0.3,
+        "structural_certificate": true,
+        "ownership_proof": true,
+        "fee_paid": true,
+        "plan_approval_ref": "BPA/2026/881"
+      },
+      "documents": [
+        {
+          "id": "doc-ag-2026-0133-building-plan-application-pdf",
+          "name": "building-plan-application.pdf",
+          "kind": "pdf",
+          "sizeKb": 412,
+          "uploadedAt": "2026-11-25T16:02:08.148Z",
+          "text": "APPLICATION FOR BUILDING PLAN SANCTION\nApplicant Name: R. Venkatesh\nPremises Address: Plot 22, 4th Block, Jayanagar, Bengaluru 560011\nZoning Class: Residential\nSetback Deviation (m): 0.3\nStructural Certificate: Yes\nOwnership Proof: Yes\nScrutiny Fee Paid: Yes\nPlan Approval Ref: BPA/2026/881\nPlot Area (sqft): 2400\nProposed Built-up Area (sqft): 3100",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "0ec76aa5b3ba"
+        },
+        {
+          "id": "doc-ag-2026-0133-structural-safety-certificate-pdf",
+          "name": "structural-safety-certificate.pdf",
+          "kind": "pdf",
+          "sizeKb": 156,
+          "uploadedAt": "2026-11-25T16:02:08.148Z",
+          "text": "STRUCTURAL SAFETY CERTIFICATE\nIssued By: S. Iyer, Registered Structural Engineer (Reg. SE-4412)\nApplicant Name: R. Venkatesh\nPremises Address: Plot 22, 4th Block, Jayanagar, Bengaluru 560011\nStructural Certificate: Yes\nDesign Standard: IS 456:2000\nValid Till: 2028-12-31",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "7be9586319b1"
+        },
+        {
+          "id": "doc-ag-2026-0133-sale-deed-extract-pdf",
+          "name": "sale-deed-extract.pdf",
+          "kind": "pdf",
+          "sizeKb": 230,
+          "uploadedAt": "2026-11-25T16:02:08.148Z",
+          "text": "SALE DEED — CERTIFIED EXTRACT\nBuyer Name: R. Venkatesh\nPremises Address: Plot 22, 4th Block, Jayanagar, Bengaluru 560011\nOwnership Proof: Yes\nRegistration No: BLR-South/2018/44219\nRegistered On: 2018-06-12",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "18176fa5169d"
+        }
+      ],
+      "processingHoursBaseline": 33.2
+    },
+    {
+      "origin": "sample",
+      "slaHours": 72,
+      "lastActivityAt": "2026-11-27T01:02:08.148Z",
+      "id": "case-0131",
+      "ref": "AG-2026-0131",
+      "title": "Duplicate disability pension claim — Arjun Nair",
+      "type": "benefits",
+      "department": "Department of Social Welfare",
+      "applicant": {
+        "name": "Arjun Nair",
+        "entityType": "individual",
+        "contact": "arjun.nair@example.in",
+        "location": "Hubballi, Karnataka"
+      },
+      "description": "Second disability pension application filed at a different taluk office. Integrated benefits registry shows an active pension from the same scheme since March 2024.",
+      "priority": "medium",
+      "status": "rejected",
+      "createdAt": "2026-11-26T13:02:08.148Z",
+      "submittedAt": "2026-11-27T01:02:08.148Z",
+      "dueAt": "2026-12-02T19:02:08.148Z",
+      "jurisdiction": "Dharwad Urban · Hubballi",
+      "channel": "Benefit portal",
+      "tags": [
+        {
+          "label": "Duplicate benefit",
+          "tone": "rose"
+        },
+        {
+          "label": "Registry match",
+          "tone": "violet"
+        }
+      ],
+      "policyCodes": [
+        "AG-BEN-012"
+      ],
+      "declaredFacts": {
+        "applicant_name": "Arjun Nair",
+        "annual_income": 190000,
+        "disability_percentage": 55,
+        "residency_years": 7,
+        "bank_verified": true,
+        "aadhaar_verified": true,
+        "benefit_already_active": true
+      },
+      "documents": [
+        {
+          "id": "doc-ag-2026-0131-pension-application-hubballi-pdf",
+          "name": "pension-application-hubballi.pdf",
+          "kind": "pdf",
+          "sizeKb": 128,
+          "uploadedAt": "2026-11-27T16:02:08.148Z",
+          "text": "APPLICATION FOR DISABILITY PENSION\nScheme: State Disability Pension (SDP-2026)\nApplicant Name: Arjun Nair\nAnnual Income (INR): 190,000\nDisability Percentage: 55\nResidency Years: 7\nBank Verified: Yes\nAadhaar Verified: Yes\nBenefit Already Active: Yes\nOffice: Dharwad Urban Taluk",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "970f7793296f"
+        },
+        {
+          "id": "doc-ag-2026-0131-integrated-benefits-registry-extract-pdf",
+          "name": "integrated-benefits-registry-extract.pdf",
+          "kind": "pdf",
+          "sizeKb": 74,
+          "uploadedAt": "2026-11-27T16:02:08.148Z",
+          "text": "INTEGRATED BENEFITS REGISTRY — EXTRACT\nApplicant Name: Arjun Nair\nBenefit Already Active: Yes\nActive Scheme: State Disability Pension (SDP)\nSanction Reference: PY/2024/8841\nSanctioned On: 2024-03-18\nDisbursing Office: Dharwad Rural Taluk",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "a8f04b767086"
+        }
+      ],
+      "processingHoursBaseline": 11.3
+    },
+    {
+      "origin": "sample",
+      "slaHours": 72,
+      "lastActivityAt": "2026-11-29T21:02:08.148Z",
+      "id": "case-0145",
+      "ref": "AG-2026-0145",
+      "title": "Food handler licence — Anand Sweets",
+      "type": "permit",
+      "department": "Municipal Licensing Authority",
+      "applicant": {
+        "name": "Anand Sweets",
+        "entityType": "company",
+        "contact": "anand.sweets@example.in",
+        "location": "Gandhi Bazaar, Bengaluru"
+      },
+      "description": "New food-handler trade licence for a 620 sq ft sweet shop. Fire NOC, sanitation certificate, ownership and fee evidence have been uploaded.",
+      "priority": "medium",
+      "status": "queued",
+      "createdAt": "2026-11-29T15:02:08.148Z",
+      "submittedAt": "2026-11-29T21:02:08.148Z",
+      "dueAt": "2026-12-03T19:02:08.148Z",
+      "jurisdiction": "BBMP West Zone · Ward 54",
+      "channel": "Online single-window portal",
+      "tags": [
+        {
+          "label": "Queued",
+          "tone": "slate"
+        }
+      ],
+      "policyCodes": [
+        "AG-PER-004",
+        "AG-DOC-003"
+      ],
+      "declaredFacts": {
+        "applicant_name": "Anand Sweets",
+        "premises_address": "Shop 4, Gandhi Bazaar Main Road, Bengaluru 560004",
+        "gst_address": "Shop 4, Gandhi Bazaar Main Road, Bengaluru 560004",
+        "zoning_class": "Commercial",
+        "premises_area_sqft": 620,
+        "annual_turnover": 4600000,
+        "fee_paid": true,
+        "ownership_proof": true,
+        "identity_verified": true,
+        "signature_present": true,
+        "name_match": true,
+        "address_match": true,
+        "id_valid": true,
+        "gst_valid": true,
+        "pan_valid": true
+      },
+      "documents": [
+        {
+          "id": "doc-ag-2026-0145-trade-licence-application-pdf",
+          "name": "trade-licence-application.pdf",
+          "kind": "pdf",
+          "sizeKb": 201,
+          "uploadedAt": "2026-11-30T16:02:08.148Z",
+          "text": "APPLICATION FOR NEW TRADE LICENCE\nForm TL-1 · Municipal Licensing Authority\nApplication No: TL/2026/0145\nApplicant Name: Anand Sweets\nPremises Address: Shop 4, Gandhi Bazaar Main Road, Bengaluru 560004\nGST Address: Shop 4, Gandhi Bazaar Main Road, Bengaluru 560004\nZoning Class: Commercial\nPremises Area (sqft): 620\nAnnual Turnover (INR): 4,600,000\nFee Paid: Yes\nOwnership Proof: Yes\nIdentity Verified: Yes\nID Valid: Yes\nSignature Present: Yes\nName Match: Yes\nAddress Match: Yes",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "0add4ef06426"
+        },
+        {
+          "id": "doc-ag-2026-0145-fire-safety-noc-pdf",
+          "name": "fire-safety-noc.pdf",
+          "kind": "pdf",
+          "sizeKb": 142,
+          "uploadedAt": "2026-11-30T16:02:08.149Z",
+          "text": "FIRE SAFETY NO OBJECTION CERTIFICATE\nIssuing Authority: Karnataka State Fire and Emergency Services\nCertificate No: FSE/2026/9042\nApplicant Name: Anand Sweets\nPremises Address: Shop 4, Gandhi Bazaar Main Road, Bengaluru 560004\nFire NOC Expiry: 2027-06-30\nOccupancy Type: Sweet shop, ground floor",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "1a63f46195bb"
+        },
+        {
+          "id": "doc-ag-2026-0145-sanitation-certificate-pdf",
+          "name": "sanitation-certificate.pdf",
+          "kind": "pdf",
+          "sizeKb": 81,
+          "uploadedAt": "2026-11-30T16:02:08.149Z",
+          "text": "MUNICIPAL HEALTH SANITATION CERTIFICATE\nCertificate No: BBMP/SAN/2026/3520\nApplicant Name: Anand Sweets\nPremises Address: Shop 4, Gandhi Bazaar Main Road, Bengaluru 560004\nSanitation Cert Expiry: 2026-12-31\nInspection Result: Satisfactory",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "687f1f5ec68b"
+        }
+      ]
+    },
+    {
+      "origin": "sample",
+      "slaHours": 72,
+      "lastActivityAt": "2026-11-30T12:02:08.149Z",
+      "id": "case-0144",
+      "ref": "AG-2026-0144",
+      "title": "Open pothole near school — Ward 7",
+      "type": "grievance",
+      "department": "Office of Public Grievances",
+      "applicant": {
+        "name": "Citizen report · K. Sharma",
+        "entityType": "individual",
+        "contact": "k.sharma@example.in",
+        "location": "Ward 7, Bengaluru"
+      },
+      "description": "Large pothole adjacent to a school gate, reported as a safety hazard. No field verification or resolution evidence is attached to the intake record.",
+      "priority": "high",
+      "status": "queued",
+      "createdAt": "2026-11-30T11:02:08.149Z",
+      "submittedAt": "2026-11-30T12:02:08.149Z",
+      "dueAt": "2026-12-03T19:02:08.149Z",
+      "jurisdiction": "BBMP South Zone · Ward 7",
+      "channel": "Citizen mobile app",
+      "tags": [
+        {
+          "label": "Safety flagged",
+          "tone": "rose"
+        }
+      ],
+      "policyCodes": [
+        "AG-GRV-002"
+      ],
+      "declaredFacts": {
+        "applicant_name": "K. Sharma",
+        "premises_address": "3rd Cross, near St. Mary School, Ward 7, Bengaluru 560041",
+        "jurisdiction_match": true,
+        "safety_risk": true
+      },
+      "documents": [
+        {
+          "id": "doc-ag-2026-0144-grievance-photo-submission-pdf",
+          "name": "grievance-photo-submission.pdf",
+          "kind": "pdf",
+          "sizeKb": 412,
+          "uploadedAt": "2026-11-30T16:02:08.149Z",
+          "text": "CITIZEN GRIEVANCE — PHOTO SUBMISSION\nGrievance No: GRV/W7/2026/0144\nApplicant Name: K. Sharma\nPremises Address: 3rd Cross, near St. Mary School, Ward 7, Bengaluru 560041\nJurisdiction Match: Yes\nSafety Risk: Yes\nDescription: Pothole approximately 3 feet wide at the school gate. Children and two-wheelers are swerving into traffic.\nAttached Evidence: Photograph (1), GPS coordinates (1)",
+          "pageCount": 1,
+          "parseStatus": "parsed",
+          "checksum": "948b0e1e5d90"
+        }
+      ]
+    }
+  ]
+}
