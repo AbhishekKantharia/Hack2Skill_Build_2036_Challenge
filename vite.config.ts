@@ -16,5 +16,19 @@ export default defineConfig({
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // Isolate heavy PDF/DOCX parsers so the main bundle stays small
+          'parsers': ['pdfjs-dist', 'mammoth'],
+          // Chart library
+          'charts': ['recharts'],
+          // Animation library
+          'motion': ['framer-motion'],
+          // React core
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+        },
+      },
+    },
   },
 });
