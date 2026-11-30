@@ -6,6 +6,7 @@ import { Topbar } from '@/components/layout/Topbar';
 import { CommandPalette } from '@/components/layout/CommandPalette';
 import { Toaster } from '@/components/ui/toaster';
 import { useAppStore } from '@/store/useAppStore';
+import { initAuth } from '@/lib/auth';
 import { CommandCenter } from '@/pages/CommandCenter';
 import { ControlRoom } from '@/pages/ControlRoom';
 import { CasesPage } from '@/pages/Cases';
@@ -13,6 +14,7 @@ import { CaseWorkspace } from '@/pages/CaseWorkspace';
 import { ApprovalsPage } from '@/pages/Approvals';
 import { AuditPage } from '@/pages/Audit';
 import { AnalyticsPage } from '@/pages/Analytics';
+import { OidcCallback } from '@/pages/OidcCallback';
 import { GovernancePage } from '@/pages/Governance';
 import { NotFoundPage } from '@/pages/NotFound';
 
@@ -22,7 +24,7 @@ export function App() {
   const location = useLocation();
   const recoverInterrupted = useAppStore((s) => s.recoverInterrupted);
 
-  useEffect(() => {
+  useEffect(() => { initAuth();
     recoverInterrupted();
     // Recovery runs once per app boot; the store guards no-op cases itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -65,6 +67,7 @@ export function App() {
                 <Route path="/cases/:caseId" element={<CaseWorkspace />} />
                 <Route path="/approvals" element={<ApprovalsPage />} />
                 <Route path="/audit" element={<AuditPage />} />
+                <Route path="/oidc-callback" element={<OidcCallback />} />
                 <Route path="/analytics" element={<AnalyticsPage />} />
                 <Route path="/governance" element={<GovernancePage />} />
                 <Route path="*" element={<NotFoundPage />} />
