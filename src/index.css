@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ag-blue: #60a5fa;
+  --ag-violet: #a78bfa;
+  --ag-cyan: #22d3ee;
+  --ag-ink: #060a18;
+  --ag-panel: rgba(11, 17, 38, 0.72);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-900 font-sans text-slate-300 antialiased;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(1100px 620px at 84% -12%, rgba(124, 58, 237, 0.16), transparent 62%),
+    radial-gradient(900px 540px at 8% -8%, rgba(37, 99, 235, 0.18), transparent 58%),
+    radial-gradient(700px 500px at 50% 110%, rgba(14, 116, 144, 0.09), transparent 60%),
+    linear-gradient(180deg, #060a18 0%, #050814 52%, #04060f 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 20%, transparent 80%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(96, 165, 250, 0.28);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.32);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+  background-clip: content-box;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/[0.075] bg-white/[0.028] shadow-panel backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply rounded-2xl border border-white/[0.09] bg-[#0B1126]/85 shadow-panel backdrop-blur-2xl;
+  }
+
+  .panel-hover {
+    transition:
+      border-color 220ms ease,
+      background-color 220ms ease,
+      transform 220ms ease,
+      box-shadow 220ms ease;
+  }
+  .panel-hover:hover {
+    @apply border-white/[0.13] bg-white/[0.042];
+    transform: translateY(-2px);
+    box-shadow: 0 30px 60px -32px rgba(2, 6, 23, 0.95);
+  }
+
+  .hairline {
+    @apply border-white/[0.07];
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-300 via-violet-300 to-cyan-200 bg-clip-text text-transparent;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-offset-0 focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%);
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.09) 46%,
+      rgba(255, 255, 255, 0.02) 56%,
+      transparent 78%
+    );
+    transition: transform 800ms ease;
+    pointer-events: none;
+  }
+  .shine:hover::after {
+    transform: translateX(120%);
+  }
+
+  .trace-line {
+    @apply border-l border-white/[0.08] pl-4;
+  }
+}
+
+input[type='range'] {
+  accent-color: #60a5fa;
+}
+
+/* Recharts polish */
+.recharts-cartesian-grid line {
+  stroke: rgba(148, 163, 184, 0.1) !important;
+}
+.recharts-text {
+  fill: rgba(148, 163, 184, 0.72) !important;
+  font-size: 11px;
+}
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+.recharts-default-tooltip {
+  background: #0b1126 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
